@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore Isan by Season – เที่ยวอีสานตามฤดูกาล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600&family=Prompt:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#F4F9F8; --surface:#FFFFFF; --ink:#0E2F33; --muted:#4A6568; --line:#D3E3E0; --soft:#E4F0EE;
+  --green:#0B7F6D; --green-ink:#FFFFFF; --mint:#5FE0C8; --deep:#0F4B50; --deeper:#0A3438; --on-deep:#FFFFFF; --on-deep-muted:#BFE0DC;
+  --font-body:'Noto Sans Thai',system-ui,sans-serif; --font-head:'Prompt','Noto Sans Thai',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--font-body)}
+h1,h2,h3{font-family:var(--font-head);font-weight:600;line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--green)}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:56px}
+.band.soft{background:var(--soft)}
+.eyebrow{display:inline-block;font-size:14px;font-weight:600;color:var(--green);border-left:3px solid var(--green);padding-left:10px;margin-bottom:10px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(22px,3.2vw,30px);max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:10px;border:2px solid var(--green);background:var(--green);color:var(--green-ink);font:600 15px var(--font-body);text-decoration:none;cursor:pointer}
+.btn.small{min-height:36px;padding:0 16px;font-size:14px}
+.btn.line{background:transparent;color:var(--mint);border-color:var(--mint)}
+.btn.mint{background:var(--mint);border-color:var(--mint);color:var(--deeper)}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+[hidden]{display:none!important}
+.morewrap{text-align:center;margin-top:24px}
+
+/* ภาพ: ใช้บล็อกสีแทนรูปก่อน ภายหลังเปลี่ยนเป็น <img> ได้ */
+
+/* 🛕 TEMPLE - วัด */
+.ph.temple {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.02) 35%,
+            rgba(60, 35, 5, 0.65) 100%
+        ),
+        url("images/wad.jpg"),
+        linear-gradient(
+            180deg,
+            #FFE9B8 0%,
+            #E2A94F 55%,
+            #8A5A1C 100%
+        );
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* 🌳 FOREST - ป่า / น้ำตก */
+.ph.forest {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.02) 35%,
+            rgba(0, 45, 30, 0.65) 100%
+        ),
+        url("images/forest.jpg"),
+        linear-gradient(
+            180deg,
+            #DDF1E6 0%,
+            #6FB28F 55%,
+            #1F5F49 100%
+        );
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ⛰️ MOUNTAIN - ภูเขา */
+.ph.mountain {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.02) 35%,
+            rgba(0, 40, 45, 0.7) 100%
+        ),
+        url("images/mountain.jpg"),
+        linear-gradient(
+            180deg,
+            #98D1D4 0%,
+            #4F8F8B 60%,
+            #0F5257 100%
+        );
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* header + hero */
+.top{background:var(--deep);color:var(--on-deep)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--on-deep);text-decoration:none;font:600 20px var(--font-head)}
+.nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.nav a{color:var(--on-deep-muted);text-decoration:none;font-size:15px;padding:6px 0}
+.nav a:hover,.nav a.on{color:var(--on-deep);text-decoration:underline;text-underline-offset:6px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,var(--deep),var(--deeper));color:var(--on-deep);padding-block:48px 96px}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,75,80,.80),rgba(10,52,56,.90))}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+.searchbox{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;background:var(--surface);color:var(--ink);padding:18px;border-radius:14px;max-width:880px}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 170px;min-width:0}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+select{font:400 15px var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;width:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:-52px;position:relative}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 12px;text-align:center}
+.stat b{display:block;font:600 28px var(--font-head);color:var(--green)}
+.stat span{font-size:14px;color:var(--muted)}
+
+/* intro */
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,minmax(0,200px));gap:12px}
+.collage .ph{border-radius:14px}
+.collage .ph:first-child{grid-row:span 2}
+.feat{display:flex;gap:14px;margin-top:18px}
+.feat i{flex:0 0 40px;height:40px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--green);font:600 16px var(--font-head);font-style:normal}
+.feat h3{font-size:16px;margin-bottom:2px}
+.muted{color:var(--muted)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--green)}
+.card .ph{aspect-ratio:16/10;border-radius:0}
+.cbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.cbody h3{font-size:18px}
+.meta{font-size:14px;color:var(--muted)}
+.chip{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--green)}
+.seasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.seasons .card .ph{aspect-ratio:16/9}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.step i{width:48px;height:48px;border-radius:12px;background:var(--green);color:var(--green-ink);display:grid;place-items:center;font:600 18px var(--font-head);font-style:normal;margin-bottom:10px}
+.step h3{font-size:17px;margin-bottom:4px}
+
+/* faq */
+.faq{max-width:760px;display:flex;flex-direction:column;gap:12px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 18px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
+details p{padding-bottom:16px;color:var(--muted)}
+
+/* comments (static) */
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.cm .who{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.cm .star{color:#9A6700}
+.cform{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;max-width:760px;margin-top:24px}
+textarea{font:400 15px var(--font-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:96px;width:100%;resize:vertical}
+.hint{font-size:14px;color:var(--muted)}
+
+/* map */
+.mctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;margin-bottom:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.pchips button{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--font-body);cursor:pointer}
+.tabs button:hover,.pchips button:hover{border-color:var(--green)}
+.tabs button[aria-pressed="true"],.pchips button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+.pchips button.has{border-color:var(--green)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;height:clamp(340px,60vh,540px);overflow:hidden}
+.mapbox svg{display:block;width:100%;height:100%}
+.prov{fill:#CFE3E0;stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .15s}
+.prov:hover{fill:#7CC4B6}
+.prov.reg{fill:#9AD3C7}
+.prov.reg:hover{fill:#6FBBAC}
+.prov.dim{fill:#E8F0EF}
+.prov.sel,.prov.sel:hover{fill:var(--green);stroke:var(--deeper);stroke-width:2}
+.pin{cursor:pointer}
+.pin circle{fill:#F5B83D;stroke:var(--deeper);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.pin text{font-family:var(--font-head);font-weight:600;fill:var(--deeper);text-anchor:middle;pointer-events:none}
+.pin:hover circle,.pin.hot circle{fill:#fff;stroke-width:2.5}
+.card.hot,.mcard.hot{border-color:#F5B83D;box-shadow:0 0 0 3px rgba(245,184,61,.45)}
+.pnum{background:#F5B83D;color:var(--deeper)}
+.dot{fill:var(--deeper);stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.jump{display:none;margin-top:12px}
+#mhead{scroll-margin-top:16px}
+@media (max-width:860px){.jump{display:inline-flex}}
+.mlabel{font-family:var(--font-head);font-weight:600;fill:var(--deeper);stroke:#fff;stroke-linejoin:round;paint-order:stroke;pointer-events:none;text-anchor:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);padding:10px 4px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.mhead{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.mhead h3{font-size:clamp(22px,3vw,30px)}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.mcard{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mcard .ph{height:76px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.mcard h4{font:600 17px/1.35 var(--font-head);margin:0}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--muted)}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:14px;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);margin-bottom:4px}
+
+/* footer */
+.foot{background:var(--deeper);color:var(--on-deep-muted);padding-block:40px;font-size:14px}
+.foot .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+.foot h3{color:var(--on-deep);font-size:16px;margin-bottom:10px}
+.foot a{color:var(--on-deep-muted);display:block;padding:3px 0;text-decoration:none}
+.foot a:hover{text-decoration:underline}
+
+/* ===== Explore Isan by Season: ส่วนที่เพิ่ม ===== */
+.brand span{display:flex;flex-direction:column;line-height:1.15}
+.brand small{font:400 12px/1.2 var(--font-body);color:var(--on-deep-muted)}
+.hero h1{font-size:clamp(28px,5vw,44px)}
+.hero .eyebrow{color:var(--mint);border-color:var(--mint)}
+.hero p.lead{max-width:680px;margin:12px 0 26px;color:var(--on-deep-muted)}
+.searchbox{max-width:1000px}
+.ph{background-size:cover;background-position:center;background-repeat:no-repeat}
+.ph.river{background-image:linear-gradient(180deg,rgba(0,0,0,.02) 35%,rgba(0,45,55,.65) 100%),url("images/river.jpg"),linear-gradient(180deg,#FFE0A8 0%,#8FD6D2 45%,#178087 100%)}
+/* การ์ดรูป: วางไฟล์ภาพไว้ที่ images/<รหัส>.jpg ถ้าไม่มีไฟล์จะแสดงสีไล่เฉดแทน */
+.ph[class*="t-"]{background-image:linear-gradient(180deg,rgba(0,0,0,.02) 35%,rgba(0,45,55,.6) 100%),var(--img,linear-gradient(transparent,transparent)),var(--fb)}
+.t-mountain{--fb:linear-gradient(180deg,#98D1D4 0%,#4F8F8B 60%,#0F5257 100%)}
+.t-water{--fb:linear-gradient(180deg,#DDF1E6 0%,#6FB28F 55%,#1F5F49 100%)}
+.t-temple{--fb:linear-gradient(180deg,#FFE9B8 0%,#E2A94F 55%,#8A5A1C 100%)}
+.t-history{--fb:linear-gradient(180deg,#F2D9C2 0%,#C98F6B 55%,#6E3F2A 100%)}
+.t-nature{--fb:linear-gradient(180deg,#FFE7B5 0%,#9FD49A 55%,#2F7A4E 100%)}
+.t-river{--fb:linear-gradient(180deg,#FFE0A8 0%,#8FD6D2 45%,#178087 100%)}
+.t-stay{--fb:linear-gradient(180deg,#E6F2F0 0%,#8CC5BC 55%,#1E6A67 100%)}
+.cbody .chips{margin-bottom:2px}
+.cost{font-size:14px;color:var(--ink)}
+.tog{align-self:flex-start;background:none;border:0;color:var(--green);font:600 14px var(--font-body);padding:6px 0;min-height:36px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.more{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.rtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.ghost{background:transparent;color:var(--green)}
+.note{margin-top:18px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#top"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#33C9AF"/><path d="M6 19l5-9 4 5 2-3 5 7z" fill="#0A3438"/></svg><span>ISAN SEASON<small>เที่ยวอีสานตามฤดูกาล</small></span></a>
+  <nav class="nav" aria-label="เมนูหลัก">
+    <a class="on" href="#top">หน้าแรก</a>
+    <a href="#results">สถานที่ท่องเที่ยว</a>
+    <a href="#map">แผนที่</a>
+    <a href="#seasons">ฤดูกาล</a>
+    <a href="#programs">โปรแกรมท่องเที่ยว</a>
+    <a href="#stays">ที่พัก</a>
+    <a href="#comments">ความคิดเห็น</a>
+    <a href="#faq">คำถามที่พบบ่อย</a>
+  </nav>
+  <a class="btn small line" href="#">สมัครสมาชิก</a>
+</div></header>
+
+<main id="top">
+
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="hero-poster.jpg" aria-hidden="true">
+    <source src="hero.mp4" type="video/mp4">
+  </video>
+  <div class="wrap">
+  <span class="eyebrow">ISAN SEASON</span>
+  <h1>เที่ยวอีสานตามฤดูกาล</h1>
+  <p class="lead">ค้นหาสถานที่ท่องเที่ยวใน 20 จังหวัดภาคอีสานให้ตรงกับฤดู ตั้งแต่แก่งหินกลางโขงหน้าร้อน น้ำตกและทุ่งดอกไม้หน้าฝน ไปจนถึงทะเลหมอกและทุ่งบัวแดงหน้าหนาว พร้อมโปรแกรมท่องเที่ยว ที่พัก และความคิดเห็นจากผู้ที่ไปมาแล้ว</p>
+  <form class="searchbox" id="sform" action="#" onsubmit="return false">
+    <div class="field"><label for="s1">ฤดูกาล</label><select id="s1"><option value="all">ทุกฤดู</option><option value="summer">ฤดูร้อน</option><option value="rainy">ฤดูฝน</option><option value="winter">ฤดูหนาว</option></select></div>
+    <div class="field"><label for="s2">จังหวัด</label><select id="s2"><option value="all">ทุกจังหวัดในภาคอีสาน</option></select></div>
+    <div class="field"><label for="s3">ประเภทสถานที่</label><select id="s3"><option value="all">ทุกประเภท</option></select></div>
+    <div class="field"><label for="s4">งบประมาณ</label><select id="s4"><option value="all">ทุกช่วงงบ</option><option value="1">ประหยัด</option><option value="2">ปานกลาง</option><option value="3">พรีเมียม</option></select></div>
+    <button class="btn" type="submit">ค้นหา</button>
+  </form>
+</div></section>
+
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>3</b><span>ฤดูกาล</span></div>
+  <div class="stat"><b>20</b><span>จังหวัดในภาคอีสาน</span></div>
+  <div class="stat"><b id="st-places">0</b><span>สถานที่ท่องเที่ยว</span></div>
+  <div class="stat"><b id="st-stays">0</b><span>ที่พักแนะนำ</span></div>
+</div></div>
+
+<section class="band"><div class="wrap intro">
+  <div class="collage">
+    <div class="ph mountain" role="img" aria-label="ภาพตัวอย่างภูเขาและทะเลหมอก"></div>
+    <div class="ph temple" role="img" aria-label="ภาพตัวอย่างวัดในภาคอีสาน"></div>
+    <div class="ph forest" role="img" aria-label="ภาพตัวอย่างน้ำตกและป่าเขียว"></div>
+  </div>
+  <div>
+    <span class="eyebrow">ทำไมต้องเลือกตามฤดู</span>
+    <h2 style="font-size:clamp(24px,3.4vw,32px)">แผ่นดินอีสานเดียวกัน ฤดูต่างกัน ได้เห็นคนละโฉม</h2>
+    <p class="muted" style="margin-top:12px">แก่งหินสามพันโบกโผล่พ้นน้ำโขงช่วงหน้าแล้ง น้ำตกและทุ่งดอกกระเจียวสวยที่สุดในหน้าฝน และทะเลหมอกภูกระดึงกับทุ่งบัวแดงงามที่สุดตอนอากาศเย็น เว็บไซต์นี้จัดข้อมูลตามฤดูเพื่อให้เลือกทริปอีสานได้ง่ายขึ้น</p>
+    <div class="feat"><i aria-hidden="true">1</i><div><h3>ข้อมูลแยกตามฤดูกาลและจังหวัด</h3><p class="muted">สถานที่ โปรแกรม และที่พักของภาคอีสานอยู่ในที่เดียว</p></div></div>
+    <div class="feat"><i aria-hidden="true">2</i><div><h3>แลกเปลี่ยนความคิดเห็น</h3><p class="muted">ให้คะแนน เขียนรีวิว และตอบกลับผู้ใช้คนอื่น</p></div></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="results"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">ค้นหาสถานที่ท่องเที่ยว</span><h2>สถานที่ท่องเที่ยวภาคอีสานตามเงื่อนไขที่เลือก</h2><p class="muted" id="rcount" aria-live="polite" style="margin-top:6px"></p></div>
+    <div class="rtools"><button class="btn small ghost" type="button" id="rreset">ล้างตัวกรอง</button></div></div>
+  <div class="grid" id="rgrid"></div>
+  <div class="morewrap"><button class="btn ghost" type="button" id="rmore" aria-expanded="false" hidden>ดูเพิ่มเติม</button></div>
+  <p class="note">งบประมาณเป็นค่าประมาณต่อคนสำหรับการเที่ยวสถานที่นั้น (ไม่รวมค่าเดินทางไปยังจังหวัด) ประหยัด ไม่เกิน 1,500 บาท ปานกลาง 1,500–4,000 บาท พรีเมียม มากกว่า 4,000 บาท งบเป็นค่าประมาณ ส่วนช่วงเวลา กำหนดงาน และค่าเข้าตรวจจากข่าวและเว็บท่องเที่ยว ณ พฤศจิกายน 2569 วันจัดงานเปลี่ยนทุกปี ควรตรวจกับ ททท. ก่อนเดินทาง</p>
+</div></section>
+
+<section class="band" id="map"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">เลือกเที่ยวจากแผนที่</span><h2>กดจังหวัดในภาคอีสาน เพื่อดูสถานที่ โปรแกรม และที่พักของที่นั่น</h2></div></div>
+  <div class="mctl">
+    <div class="field" style="flex:0 1 260px"><label for="psel">จังหวัด (ใช้แทนการกดแผนที่ได้)</label><select id="psel"></select></div>
+    <button class="btn small ghost" type="button" id="mreset">ดูทั้งภาคอีสาน</button>
+  </div>
+  <div class="mapgrid">
+    <div>
+      <div class="mapbox" id="mapbox">
+        <svg id="tmap" viewBox="0 0 520 940" preserveAspectRatio="xMidYMid meet" role="img" aria-label="แผนที่ภาคตะวันออกเฉียงเหนือ 20 จังหวัด กดเลือกจังหวัดได้ หรือใช้ช่องเลือกจังหวัดด้านบน">
+          <g id="gprov"></g><g id="gdots"></g>
+          <text id="lhov" class="mlabel"></text><text id="lsel" class="mlabel"></text><g id="gpins"></g>
+        </svg>
+      </div>
+      <div class="legend"><span><i style="background:var(--green)"></i>จังหวัดที่เลือก</span><span><i style="background:var(--deeper);border-radius:50%"></i>จังหวัดที่มีข้อมูลแนะนำ</span><span><i style="background:#F5B83D;border:1px solid var(--deeper);border-radius:50%"></i>ตำแหน่งสถานที่ (โดยประมาณ)</span></div>
+      <a class="btn small jump" id="jump" href="#mhead"></a>
+    </div>
+    <div aria-live="polite">
+      <div class="mhead" id="mhead"></div>
+      <div class="pchips" id="mchips"></div>
+      <div id="mlist"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band soft" id="seasons"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">เลือกเที่ยวตามฤดูกาล</span><h2>3 ฤดูในภาคอีสาน เลือกได้ตามช่วงเวลาที่สะดวก</h2></div><a class="btn small" href="#results" data-reset>ดูทั้งหมด</a></div>
+  <div class="seasons">
+    <a class="card" href="#results" data-season="summer"><div class="ph river" role="img" aria-label="ภาพตัวอย่างฤดูร้อน แก่งหินริมโขง"></div><div class="cbody"><h3>ฤดูร้อน</h3><p class="meta">กลางเดือนกุมภาพันธ์ - กลางเดือนพฤษภาคม</p><p>แก่งหินกลางโขง ถ้ำเย็น ๆ และงานบุญบั้งไฟ</p><p class="meta">ข้อควรระวัง: เมษายนร้อนที่สุด (อีสานสูงสุดราว 41–43 °C) และฝุ่น PM2.5 อาจเกินมาตรฐาน ควรเช็กค่าฝุ่นก่อนไป</p></div></a>
+    <a class="card" href="#results" data-season="rainy"><div class="ph forest" role="img" aria-label="ภาพตัวอย่างฤดูฝน น้ำตกและป่าเขียว"></div><div class="cbody"><h3>ฤดูฝน</h3><p class="meta">กลางเดือนพฤษภาคม - กลางเดือนตุลาคม</p><p>น้ำตก ทุ่งดอกกระเจียว และป่าเขียวชอุ่ม</p><p class="meta">ข้อควรระวัง: น้ำป่าและดินสไลด์ อุทยานบางแห่งปิดชั่วคราว และภูกระดึงปิด มิ.ย.–ก.ย.</p></div></a>
+    <a class="card" href="#results" data-season="winter"><div class="ph mountain" role="img" aria-label="ภาพตัวอย่างฤดูหนาว ภูเขาและทะเลหมอก"></div><div class="cbody"><h3>ฤดูหนาว</h3><p class="meta">กลางเดือนตุลาคม - กลางเดือนกุมภาพันธ์</p><p>ภูเขา ทะเลหมอก ทุ่งบัวแดง และปราสาทหิน</p><p class="meta">ข้อควรรู้: ช่วงไฮซีซั่นที่พักและภูกระดึงเต็มเร็ว ควรจองล่วงหน้า (ภูกระดึงรับ 3,500 คน/วัน)</p></div></a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">ขั้นตอนการใช้งาน</span><h2>วางแผนทริปอีสานได้ใน 4 ขั้นตอน</h2></div></div>
+  <div class="steps">
+    <div class="step"><i aria-hidden="true">1</i><h3>เลือกฤดูกาล</h3><p class="muted">เลือกช่วงเวลาที่จะเดินทาง</p></div>
+    <div class="step"><i aria-hidden="true">2</i><h3>กรองจังหวัด ประเภท และงบ</h3><p class="muted">ค้นหาสถานที่ที่ตรงกับสไตล์การเที่ยว</p></div>
+    <div class="step"><i aria-hidden="true">3</i><h3>ดูโปรแกรมและที่พัก</h3><p class="muted">เลือกโปรแกรม 1 วัน 2 วัน 1 คืน หรือ 3 วัน 2 คืน</p></div>
+    <div class="step"><i aria-hidden="true">4</i><h3>แบ่งปันความคิดเห็น</h3><p class="muted">ให้คะแนนและแลกเปลี่ยนประสบการณ์</p></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="programs"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">โปรแกรมท่องเที่ยว</span><h2>โปรแกรมเที่ยวอีสานแนะนำประจำฤดู</h2></div><a class="btn small" href="#programs" data-reset>ดูทั้งหมด</a></div>
+  <div class="tabs" id="ptabs" role="group" aria-label="เลือกระยะเวลา" style="margin-bottom:20px">
+    <button type="button" data-d="all" aria-pressed="true">ทั้งหมด</button><button type="button" data-d="1" aria-pressed="false">1 วัน</button><button type="button" data-d="2" aria-pressed="false">2 วัน 1 คืน</button><button type="button" data-d="3" aria-pressed="false">3 วัน 2 คืน</button>
+  </div>
+  <div class="grid" id="pgrid"></div>
+</div></section>
+
+<section class="band" id="stays"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">ที่พักแนะนำ</span><h2>ที่พักในอีสานที่เข้ากับบรรยากาศของแต่ละฤดู</h2></div><a class="btn small" href="#stays" data-reset>ดูทั้งหมด</a></div>
+  <div class="grid" id="sgrid"></div>
+  <p class="note">ชื่อที่พักเป็นตัวอย่างประเภทที่พักในแต่ละพื้นที่ ราคาเป็นค่าประมาณ ควรแทนด้วยที่พักจริงและตรวจสอบราคาก่อนเดินทาง</p>
+</div></section>
+
+<section class="band soft" id="comments"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">แลกเปลี่ยนความคิดเห็น</span><h2>เสียงจากผู้ใช้งาน</h2></div></div>
+  <div class="grid">
+    <div class="cm"><div class="who"><strong>คุณปิยะ | ภูกระดึง</strong><span class="star" aria-label="5 จาก 5">★★★★★</span></div><p>เดินขึ้นภูตอนเช้า อากาศเย็นกำลังดี ทะเลหมอกสวยสมคำร่ำลือ แนะนำให้เตรียมเสื้อกันหนาวและจองที่พักล่วงหน้า</p></div>
+    <div class="cm"><div class="who"><strong>พิมพ์ชนก | ทะเลบัวแดง</strong><span class="star" aria-label="4 จาก 5">★★★★☆</span></div><p>ไปตอนเช้าเห็นดอกบัวบานเต็มทะเลสาบ ถ่ายรูปสวยมาก แต่ควรไปก่อนแดดจัดเพราะดอกเริ่มหุบ</p></div>
+    <div class="cm"><div class="who"><strong>ธีรเดช | สามพันโบก</strong><span class="star" aria-label="5 จาก 5">★★★★★</span></div><p>แก่งหินกลางแม่น้ำโขงแปลกตามาก ไปช่วงน้ำลดได้เดินชมใกล้ ๆ แล้วต่อไปชมผาแต้มได้ในทริปเดียว</p></div>
+    <div class="cm"><div class="who"><strong>สุนิสา | ปราสาทหินพนมรุ้ง</strong><span class="star" aria-label="4 จาก 5">★★★★☆</span></div><p>ปราสาทสวยและบรรยากาศดีช่วงเช้า อากาศเย็นเดินขึ้นสบาย ควรสวมรองเท้าที่เดินสะดวก</p></div>
+  </div>
+  <form class="cform" action="#" onsubmit="return false">
+    <label for="c1" style="font-weight:600">เขียนความคิดเห็น</label>
+    <textarea id="c1" placeholder="แชร์ประสบการณ์เที่ยวอีสานหรือสอบถามข้อมูลเพิ่มเติม"></textarea>
+    <div><button class="btn" type="submit">ส่งความคิดเห็น</button></div>
+    <p class="hint">รีวิวด้านบนเป็นตัวอย่างเพื่อแสดงรูปแบบ ตอนนี้เป็นเพียงหน้าตา ยังไม่ได้บันทึกข้อมูล ระบบจะเพิ่มในขั้นถัดไป</p>
+  </form>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">คำถามที่พบบ่อย</span><h2>มีข้อสงสัยก่อนเริ่มวางแผนเที่ยวอีสาน</h2></div></div>
+  <div class="faq">
+    <details open><summary>เว็บไซต์แนะนำสถานที่ท่องเที่ยวในพื้นที่ใดบ้าง?</summary><p>แนะนำเฉพาะภาคตะวันออกเฉียงเหนือ (ภาคอีสาน) ครอบคลุม 20 จังหวัด ได้แก่ กาฬสินธุ์ ขอนแก่น ชัยภูมิ นครพนม นครราชสีมา บึงกาฬ บุรีรัมย์ มหาสารคาม มุกดาหาร ยโสธร ร้อยเอ็ด เลย ศรีสะเกษ สกลนคร สุรินทร์ หนองคาย หนองบัวลำภู อุดรธานี อุบลราชธานี และอำนาจเจริญ</p></details>
+    <details><summary>สามารถค้นหาสถานที่ท่องเที่ยวตามจังหวัดได้หรือไม่?</summary><p>ได้ เลือกจังหวัดในช่องค้นหาด้านบน หรือกดจังหวัดบนแผนที่ภาคอีสานเพื่อดูสถานที่ โปรแกรม และที่พักของจังหวัดนั้น</p></details>
+    <details><summary>สามารถค้นหาสถานที่ตามฤดูกาลได้หรือไม่?</summary><p>ได้ เลือกฤดูร้อน ฤดูฝน หรือฤดูหนาว แล้วใช้ร่วมกับจังหวัด ประเภทสถานที่ และงบประมาณได้พร้อมกัน</p></details>
+    <details><summary>โปรแกรมท่องเที่ยวมีงบประมาณประมาณเท่าไหร่?</summary><p>โปรแกรม 1 วันประมาณ 600–1,500 บาทต่อคน 2 วัน 1 คืนประมาณ 1,500–3,200 บาทต่อคน และ 3 วัน 2 คืนประมาณ 4,000–9,500 บาทต่อคน ไม่รวมค่าเดินทางไป-กลับ ราคาจริงขึ้นกับที่พักและช่วงเวลา</p></details>
+    <details><summary>ข้อมูลสถานที่ท่องเที่ยวสามารถดูรายละเอียดเพิ่มเติมได้อย่างไร?</summary><p>กดปุ่ม "ดูรายละเอียด" ที่การ์ดสถานที่ โปรแกรม หรือที่พัก เพื่อดูช่วงเวลาที่แนะนำและข้อมูลเพิ่มเติม</p></details>
+    <details><summary>แบ่งฤดูกาลอย่างไร</summary><p>ฤดูร้อนคือกลางเดือนกุมภาพันธ์ถึงกลางเดือนพฤษภาคม ฤดูฝนคือกลางเดือนพฤษภาคมถึงกลางเดือนตุลาคม และฤดูหนาวคือกลางเดือนตุลาคมถึงกลางเดือนกุมภาพันธ์ สภาพอากาศจริงแต่ละจังหวัดอาจต่างกันเล็กน้อย</p></details>
+    <details><summary>ควรระวังอะไรในแต่ละฤดู</summary><p>ฤดูร้อน อีสานร้อนจัดช่วงเมษายน (สูงสุดราว 41–43 °C) และมีฝุ่น PM2.5 เกินมาตรฐานได้ ควรเที่ยวเช้า–เย็นและเช็กค่าฝุ่นก่อนไป ฤดูฝน มีความเสี่ยงน้ำป่าและดินสไลด์ อุทยานบางแห่งปิดชั่วคราว (เขาใหญ่ปิดช่วง ก.ย. 2569) และภูกระดึงปิด มิ.ย.–ก.ย. ฤดูหนาว เป็นช่วงไฮซีซั่น ที่พักและภูกระดึงเต็มเร็ว ทะเลหมอกไม่รับประกันทุกวัน ควรไปเช้ามืดและมีแผนสำรอง</p></details>
+    <details><summary>ต้องสมัครสมาชิกไหม</summary><p>ดูข้อมูลได้โดยไม่ต้องสมัคร แต่การให้คะแนนและแสดงความคิดเห็นต้องเข้าสู่ระบบ</p></details>
+    <details><summary>ข้อมูลที่พักและราคาเชื่อถือได้แค่ไหน</summary><p>ข้อมูลในเว็บไซต์ใช้เพื่อการวางแผนเบื้องต้น ควรตรวจสอบราคา วันเปิด-ปิด และเงื่อนไขกับผู้ให้บริการอีกครั้งก่อนเดินทาง</p></details>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="foot"><div class="wrap cols">
+  <div><h3>Explore Isan by Season – เที่ยวอีสานตามฤดูกาล</h3><p>เว็บไซต์แนะนำสถานที่ท่องเที่ยว โปรแกรม และที่พักในภาคอีสานตามฤดูกาล จัดทำเป็นส่วนหนึ่งของโครงงานวิจัยด้านเทคโนโลยีดิจิทัล</p></div>
+  <div><h3>เมนู</h3><a href="#top">หน้าแรก</a><a href="#results">สถานที่ท่องเที่ยว</a><a href="#map">แผนที่</a><a href="#seasons">ฤดูกาล</a><a href="#programs">โปรแกรมท่องเที่ยว</a><a href="#stays">ที่พัก</a></div>
+  <div><h3>ที่มาของแผนที่</h3><p>ขอบเขตจังหวัดจากชุดข้อมูล OpenGISData-Thailand (chingchai) บน GitHub เลือกเฉพาะ 20 จังหวัดภาคอีสาน และลดรายละเอียดเส้นขอบเพื่อให้โหลดเร็ว</p></div>
+  <div><h3>ที่มาของข้อมูลท่องเที่ยว</h3><p>รวบรวมจากข่าวและเว็บไซต์ท่องเที่ยว เช่น ททท., ไทยรัฐ, ฐานเศรษฐกิจ, Michelin Guide Thailand, Trip.com และ Grab ณ พฤศจิกายน 2569 ราคาและวันจัดงานเป็นข้อมูลประกอบการวางแผน ควรตรวจกับผู้ให้บริการอีกครั้ง</p></div>
+  <div><h3>ติดต่อ</h3><p>[อีเมลของผู้จัดทำ]</p><p>[ชื่อมหาวิทยาลัย / รายวิชา]</p></div>
+</div></footer>
+
+<!-- ข้อมูลรูปร่างจังหวัดภาคอีสาน 20 จังหวัด (n=ชื่อไทย, r=ภาค, d=เส้นขอบ SVG, c=จุดกึ่งกลาง, b=กรอบ) -->
+<script id="map-data" type="application/json">[{"n":"นครราชสีมา","e":"Nakhon Ratchasima","r":"northeast","d":"M316,407.5L308.4,409.5L296.2,407.5L287.7,402.7L285.5,396.5L274.5,395.2L274.1,397.8L265.8,389.7L255.5,389.1L255.3,392.6L246.3,386.3L243.8,387.5L240.5,370L246.2,371.1L256.4,363.3L253.3,349.8L252.3,333.4L257.5,331.2L266.6,331.4L268.6,329.1L282.3,329.7L291.9,324.2L294.3,315.2L299.2,307.6L309.7,303.7L315.3,310.5L331,308.5L336.9,314.4L340.1,322.5L344.1,321.5L351.2,327.2L347.5,328.9L348.4,342.2L341.2,343.7L336,349.3L338.3,351.2L332,358.5L324.4,357L318.3,374L319,384.8L326.8,386L323.9,393.5L331.4,398.3Z","c":[296.6,357],"b":[240.5,303.7,351.2,409.5]},{"n":"บุรีรัมย์","e":"Buriram","r":"northeast","d":"M316,407.5L331.4,398.3L323.9,393.5L326.8,386L319,384.8L318.3,374L324.4,357L332,358.5L338.3,351.2L336,349.3L341.2,343.7L348.4,342.2L347.5,328.9L351.2,327.2L344.1,321.5L340.1,322.5L336.9,314.4L342,314L343.4,305.5L346.2,304.2L350.8,308.7L348.8,312.3L357.2,324L355.9,327.9L368,335.5L377.6,332.7L381.1,335.9L377,338.8L375,360.7L365.5,369.4L363.4,379.9L365.3,389.5L364.2,396.5L355.4,398.5L346.2,406L337.9,406.2L332,408.8L326.7,406.3Z","c":[348,365.3],"b":[316,304.2,381.1,408.8]},{"n":"บึงกาฬ","e":"Bueng Kan","r":"northeast","d":"M411.9,176.5L409.9,179L405.5,172L398.6,172.6L388.3,166.4L381.7,159.7L380.3,165.2L375.1,164.9L368.6,159.2L372.7,153.9L366.6,149.1L368.6,145L365.3,140.9L375.2,135.7L387.4,138.6L392.8,142.5L398.8,142.5L402.6,146.3L409.3,142.8L417.5,157L422.7,162.9L415.5,172.2L411.3,171Z","c":[393.7,155.3],"b":[365.3,135.7,422.7,179]},{"n":"หนองบัวลำภู","e":"Nong Bua Lamphu","r":"northeast","d":"M294,235.1L291.6,231.2L299.1,226.3L290.8,219.2L294.9,213L288.9,207.5L289.3,198.9L297.6,196.8L294.8,187.7L309.1,184.9L309.9,192.8L316.4,210.2L325.8,211.2L320.3,215.7L322.8,223.8L330.4,228.5L326.8,242.5L312.7,240.1L307.7,235L302.7,236.8Z","c":[307.8,216.5],"b":[288.9,184.9,330.4,242.5]},{"n":"ชัยภูมิ","e":"Chaiyaphum","r":"northeast","d":"M252.3,333.4L251.6,317.5L253.7,308L250.2,307.1L248.3,304.6L251.8,293.3L248.7,288.7L252,279.5L253.3,266L259.6,256.9L262.7,245.3L274.7,249.1L287.1,251.4L292.3,259.2L302.7,259.7L307.6,263.1L313.9,263.1L317.7,266.4L314.2,276L306.8,286.5L313.1,291.5L309.7,303.7L299.2,307.6L294.3,315.2L291.9,324.2L282.3,329.7L268.6,329.1L266.6,331.4L257.5,331.2Z","c":[278.8,289.2],"b":[248.3,245.3,317.7,333.4]},{"n":"อำนาจเจริญ","e":"Amnat Charoen","r":"northeast","d":"M442.2,318.9L436.6,310L439.3,296.9L445.2,285.1L448.9,283.5L460.5,285.1L457.6,278.9L461,279.3L470.6,273.7L475.5,285.1L469.3,304.8L466.2,306.4L464.9,318.2L448.8,311L449.9,313.6L444.3,320.2Z","c":[456.2,297.8],"b":[436.6,273.7,475.5,320.2]},{"n":"อุบลราชธานี","e":"Ubon Ratchathani","r":"northeast","d":"M466.2,392L461.4,389.4L460.7,382.5L464.4,373.2L459.5,366.2L460,360.8L452.7,357.4L453.9,341.7L450.3,338.3L435.8,336.1L434.4,320.6L442.2,318.9L444.3,320.2L449.9,313.6L448.8,311L464.9,318.2L466.2,306.4L469.3,304.8L475.5,285.1L496.8,290.4L492.6,296.4L498.2,306.8L502.3,306L510.3,312.6L506.7,328.8L501.6,330.1L502.4,334.5L507.7,337.1L501.8,341.5L499.8,347L505.4,350.3L507,362L502.8,366.9L504.5,380.4L497.9,390.9L482.4,395.4L481.2,400.9L474.9,403.5L471.9,394Z","c":[478.5,342.6],"b":[434.4,285.1,510.3,403.5]},{"n":"ยโสธร","e":"Yasothon","r":"northeast","d":"M435.8,336.1L426,330.8L418.5,318.9L422.5,316L419.3,304.1L411.6,304.3L412.8,292.4L416.8,292.8L418.1,284.1L425.1,280.7L432.5,270.8L441.4,269.8L449.2,278L457.6,278.9L460.5,285.1L448.9,283.5L445.2,285.1L439.3,296.9L436.6,310L442.2,318.9L434.4,320.6Z","c":[431.4,298.1],"b":[411.6,269.8,460.5,336.1]},{"n":"สุรินทร์","e":"Surin","r":"northeast","d":"M364.2,396.5L365.3,389.5L363.4,379.9L365.5,369.4L375,360.7L377,338.8L381.1,335.9L377.6,332.7L368,335.5L355.9,327.9L357.2,324L371.1,328.8L374.4,327.2L383,327.4L387.6,324.8L396.5,326.8L404.6,325L410.4,328.7L416.2,331.8L411.7,334.4L409.1,344L412.4,351.3L405.3,363.9L410.7,367.6L414,374.7L413.1,382.9L414.6,395.5L403.9,395.8L393.3,393.3L393.4,389.9L385.6,390.3L378.8,394.2Z","c":[390.1,361.7],"b":[355.9,324,416.2,396.5]},{"n":"ศรีสะเกษ","e":"Sisaket","r":"northeast","d":"M466.2,392L460,389.6L452.4,392.6L450.4,390.5L443.6,394.8L426,393.5L414.6,395.5L413.1,382.9L414,374.7L410.7,367.6L405.3,363.9L412.4,351.3L409.1,344L411.7,334.4L416.2,331.8L410.4,328.7L418.5,318.9L426,330.8L435.8,336.1L450.3,338.3L453.9,341.7L452.7,357.4L460,360.8L459.5,366.2L464.4,373.2L460.7,382.5L461.4,389.4Z","c":[433.4,363.4],"b":[405.3,318.9,466.2,395.5]},{"n":"อุดรธานี","e":"Udon Thani","r":"northeast","d":"M330.4,228.5L322.8,223.8L320.3,215.7L325.8,211.2L316.4,210.2L309.9,192.8L309.1,184.9L294.8,187.7L290.8,180.5L292.9,172.7L291.2,167.3L293.1,158.9L299.5,165.1L302.2,163L312,169.7L318.2,180.2L321.5,179.5L330,190.3L336.1,188.4L341.4,181.8L341,174.9L346.1,171.3L348.1,175.4L355.2,171.7L359.6,177L364.9,172.1L368.4,175.4L374.7,170.5L375.2,190.4L370.9,191.4L367.1,199.8L367.5,211.1L379.2,214.2L390.9,221.3L390.6,226.7L383.7,222.4L379.5,235.2L376,240.6L371.8,233L363.7,230.1L356.4,233.6L345.5,238.5L339.8,236.8L338,227.5L332.7,222.6Z","c":[342.5,201.3],"b":[290.8,158.9,390.9,240.6]},{"n":"เลย","e":"Loei","r":"northeast","d":"M276.9,243L273.2,243.7L268.2,225.6L264,229.1L259.7,227.4L256.4,219L250.5,217.4L235.8,227.7L233.1,234.3L232.2,220.7L235.7,213.2L228.6,206.4L223.9,206.3L224.5,201.3L219.1,198.3L223.2,190.3L227.1,191.8L239,198.2L247.7,186.7L257.2,180.1L263.9,178.1L263.6,173.2L273.5,169.4L276.8,159.9L282.5,162.7L296.2,150.8L293.1,158.9L291.2,167.3L292.9,172.7L290.8,180.5L294.8,187.7L297.6,196.8L289.3,198.9L288.9,207.5L294.9,213L290.8,219.2L299.1,226.3L291.6,231.2L294,235.1Z","c":[267.5,202],"b":[219.1,150.8,299.1,243.7]},{"n":"ขอนแก่น","e":"Khon Kaen","r":"northeast","d":"M336.9,314.4L331,308.5L315.3,310.5L309.7,303.7L313.1,291.5L306.8,286.5L314.2,276L317.7,266.4L313.9,263.1L307.6,263.1L302.7,259.7L292.3,259.2L287.1,251.4L274.7,249.1L276.9,243L294,235.1L302.7,236.8L307.7,235L312.7,240.1L326.8,242.5L330.4,228.5L332.7,222.6L338,227.5L339.8,236.8L345.5,238.5L356.4,233.6L361,236.7L359.7,250.6L355.3,259.1L348.1,264.2L341.1,274.1L341.3,286.8L344.7,293L346.2,304.2L343.4,305.5L342,314Z","c":[325,265.3],"b":[274.7,222.6,361,314.4]},{"n":"มุกดาหาร","e":"Mukdahan","r":"northeast","d":"M457.6,278.9L449.2,278L441.4,269.8L432.5,270.8L429.6,262L425.6,264.3L425.6,258.2L415.4,239.3L418.8,235.2L425.9,234.8L441.4,237.5L449.3,236.8L451.2,241.2L455.9,240.4L457.4,248L455.6,255.7L461.9,262.3L465.9,269.9L470.6,273.7L461,279.3Z","c":[442.3,255.7],"b":[415.4,234.8,470.6,279.3]},{"n":"สกลนคร","e":"Sakon Nakhon","r":"northeast","d":"M390.6,226.7L390.9,221.3L379.2,214.2L367.5,211.1L367.1,199.8L370.9,191.4L375.2,190.4L374.7,170.5L375.1,164.9L380.3,165.2L381.7,159.7L388.3,166.4L398.6,172.6L405.5,172L409.9,179L411.9,176.5L416.1,184.7L411.7,197.2L415.5,204L421.6,200.8L436.2,200.9L437.5,212.8L432.6,224.3L435.3,226.6L425.9,234.8L418.8,235.2L415.4,239.3L412.6,237.1L406.3,241L398.2,235.3L396.8,230.3Z","c":[400.8,203.5],"b":[367.1,159.7,437.5,241]},{"n":"นครพนม","e":"Nakhon Phanom","r":"northeast","d":"M455.9,240.4L451.2,241.2L449.3,236.8L441.4,237.5L425.9,234.8L435.3,226.6L432.6,224.3L437.5,212.8L436.2,200.9L421.6,200.8L415.5,204L411.7,197.2L416.1,184.7L411.9,176.5L411.3,171L415.5,172.2L422.7,162.9L427.6,172.8L432.6,175.7L439.5,186.3L454.4,195.3L459.9,204.7L459.7,217.7L455.4,228Z","c":[437.4,203.7],"b":[411.3,162.9,459.9,241.2]},{"n":"ร้อยเอ็ด","e":"Roi Et","r":"northeast","d":"M410.4,328.7L404.6,325L396.5,326.8L387.6,324.8L383,327.4L374.4,327.2L375.7,320.6L368.8,318.9L366.9,313.4L371.6,308.6L375.5,309.5L379.7,295.8L377.9,286.5L380.3,278.5L388.9,279.5L395,277.2L396.2,272.1L392.9,267.7L400.4,261.6L425.6,264.3L429.6,262L432.5,270.8L425.1,280.7L418.1,284.1L416.8,292.8L412.8,292.4L411.6,304.3L419.3,304.1L422.5,316L418.5,318.9Z","c":[400.1,296.3],"b":[366.9,261.6,432.5,328.7]},{"n":"กาฬสินธุ์","e":"Kalasin","r":"northeast","d":"M380.3,278.5L377.9,279.8L371.3,268.6L361.2,268.4L361.7,257L359.7,250.6L361,236.7L356.4,233.6L363.7,230.1L371.8,233L376,240.6L379.5,235.2L383.7,222.4L390.6,226.7L396.8,230.3L398.2,235.3L406.3,241L412.6,237.1L415.4,239.3L425.6,258.2L425.6,264.3L400.4,261.6L392.9,267.7L396.2,272.1L395,277.2L388.9,279.5Z","c":[388,252.1],"b":[356.4,222.4,425.6,279.8]},{"n":"หนองคาย","e":"Nong Khai","r":"northeast","d":"M293.1,158.9L296.2,150.8L308.1,161.1L318,166.3L327,168.2L325.7,174.7L330.5,177L331.5,172.8L348.1,164.1L354.8,163.1L355.4,156.3L361,147.7L368.6,145L366.6,149.1L372.7,153.9L368.6,159.2L375.1,164.9L374.7,170.5L368.4,175.4L364.9,172.1L359.6,177L355.2,171.7L348.1,175.4L346.1,171.3L341,174.9L341.4,181.8L336.1,188.4L330,190.3L321.5,179.5L318.2,180.2L312,169.7L302.2,163L299.5,165.1Z","c":[340.8,168.2],"b":[293.1,145,375.1,190.3]},{"n":"มหาสารคาม","e":"Maha Sarakham","r":"northeast","d":"M357.2,324L348.8,312.3L350.8,308.7L346.2,304.2L344.7,293L341.3,286.8L341.1,274.1L348.1,264.2L355.3,259.1L359.7,250.6L361.7,257L361.2,268.4L371.3,268.6L377.9,279.8L380.3,278.5L377.9,286.5L379.7,295.8L375.5,309.5L371.6,308.6L366.9,313.4L368.8,318.9L375.7,320.6L374.4,327.2L371.1,328.8Z","c":[360.5,291.6],"b":[341.1,250.6,380.3,328.8]}]</script>
+
+<script>
+(function () {
+  'use strict';
+  var MAP = JSON.parse(document.getElementById('map-data').textContent);   // 20 จังหวัดภาคอีสาน
+
+  var SK = { s: 'summer', r: 'rainy', w: 'winter' };
+  var SEASON = { summer: 'ฤดูร้อน', rainy: 'ฤดูฝน', winter: 'ฤดูหนาว' };
+  var SCLS = { summer: 't-river', rainy: 't-water', winter: 't-mountain' };
+  var TYPE = { mountain: ['ภูเขาและจุดชมวิว', 't-mountain'], water: ['น้ำตกและแหล่งน้ำ', 't-water'], temple: ['วัดและศาสนสถาน', 't-temple'],
+               history: ['โบราณสถานและการเรียนรู้', 't-history'], nature: ['ธรรมชาติและวิถีชุมชน', 't-nature'], festival: ['เทศกาลและประเพณี', 't-temple'] };
+  var BUDGET = { 1: 'งบประหยัด', 2: 'งบปานกลาง', 3: 'งบพรีเมียม' };
+  var DUR = { 1: '1 วัน', 2: '2 วัน 1 คืน', 3: '3 วัน 2 คืน' };
+
+  /* ===== ข้อมูลแนะนำ (แก้ไข/เพิ่มได้ที่นี่ ใช้ชื่อจังหวัดไทยให้ตรงกับแผนที่) =====
+     ฤดู: s=ร้อน r=ฝน w=หนาว   งบ: 1 ประหยัด 2 ปานกลาง 3 พรีเมียม
+     รูปภาพ: วางไฟล์ไว้ที่ images/<รหัส>.jpg (ไม่มีไฟล์จะแสดงสีไล่เฉดแทน) */
+  function S(x) { return x.split('').map(function (c) { return SK[c]; }); }
+  var PLACES = [
+    ['phukradueng', 'ภูกระดึง', 'เลย', 'mountain', 'ws', 2, '1,500–2,500 บาท/คน', 'เปิดฤดูท่องเที่ยว 1 ต.ค. 2569–31 พ.ค. 2570 (ปิด มิ.ย.–ก.ย.) หนาวสุดราว ธ.ค.–ก.พ. ทะเลหมอกไม่รับประกันทุกวัน', 'ภูเขาหินทรายยอดตัดที่ต้องเดินเท้าขึ้น มีลานกางเต็นท์ จุดชมพระอาทิตย์ตกและพระอาทิตย์ขึ้น', 'รับสูงสุด 3,500 คน/วัน ต้องลงทะเบียนขึ้นเขา สอบถามบ้านพัก/ลานกางเต็นท์ 042-810833, 042-810834 (ไทยรัฐ) ต้องเดินเท้า เหมาะกับผู้ที่แข็งแรง'],
+    ['chiangkhan', 'เชียงคาน', 'เลย', 'nature', 'w', 2, '1,500–3,000 บาท/คน', 'พ.ย.–ก.พ. อากาศเย็น เหมาะกับเดินเล่นและใส่บาตรยามเช้า', 'เมืองเก่าริมโขง บ้านไม้เรียงราย ถนนคนเดิน และวิวแม่น้ำโขงยามเช้า'],
+    ['phuthok', 'ภูทอก', 'บึงกาฬ', 'mountain', 'wr', 1, '500–1,200 บาท/คน', 'ก.ค.–ก.พ. ควรไปช่วงเช้าที่แดดไม่แรง ช่วงฝนทางเดินอาจลื่น', 'วัดบนภูเขาหินทราย มีบันไดไม้เวียนขึ้นหลายชั้น ชมวิวป่าและทุ่งนาโดยรอบ'],
+    ['redlotus', 'ทะเลบัวแดง', 'อุดรธานี', 'nature', 'w', 1, '300–800 บาท/คน', 'ราว ธ.ค.–ก.พ. ดอกบัวบานตอนเช้า ควรไปก่อนสาย', 'ทะเลสาบที่ดอกบัวแดงบานเต็มผืนน้ำ นั่งเรือชมดอกบัวและพระอาทิตย์ขึ้นยามเช้า'],
+    ['banchiang', 'พิพิธภัณฑ์บ้านเชียง', 'อุดรธานี', 'history', 'w', 1, '200–600 บาท/คน', 'ตลอดปี ช่วงอากาศเย็นเดินชมสบายกว่า', 'แหล่งโบราณคดีมรดกโลก จัดแสดงโครงกระดูกและเครื่องปั้นดินเผาลายเขียนสี'],
+    ['samphanbok', 'สามพันโบก', 'อุบลราชธานี', 'water', 'sw', 1, '600–1,500 บาท/คน', 'ราว พ.ย.–พ.ค. ระดับน้ำโขงลดจนเห็นโบก (ไม่เหมาะหน้าฝน) แนะนำไปช่วงเย็นราว 17:00 เพราะกลางวันแดดแรง', 'แก่งหินกลางแม่น้ำโขงที่โผล่พ้นน้ำช่วงหน้าแล้ง รูปร่างแปลกตาจากการกัดเซาะ', 'บางแหล่งแนะนำเป็นหน้าฝน (ไทยรัฐ 2569) แต่ Michelin, ฐานเศรษฐกิจ และรีวิว Wongnai ตรงกันว่าเห็นชัดตอนน้ำลด ทางลัด Google Maps บางเส้นเป็นถนนลูกรัง ควรใช้ไกด์ท้องถิ่น'],
+    ['phatam', 'ผาแต้ม', 'อุบลราชธานี', 'history', 'wr', 1, '500–1,500 บาท/คน', 'ต.ค.–พ.ย. ดอกไม้ดินที่ดงนาทาม ธ.ค.–ก.พ. อากาศเย็นท้องฟ้าโปร่ง ชมพระอาทิตย์ขึ้นชัดสุด (น้ำตกน้อย) ส่วนหน้าฝนน้ำตกมีน้ำมาก', 'อุทยานที่มีภาพเขียนสีก่อนประวัติศาสตร์บนผนังหินริมโขง และเป็นจุดชมแสงแรกของประเทศไทย', 'ค่าเข้า 40/20 บาท (ผู้ใหญ่/เด็กไทย) ตาม Trip.com 2569 ควรยืนยันกับกรมอุทยานฯ ผาชะนะไดรอบเช้า 04:30–06:30 ไม่มีรถประจำทางเข้าอุทยาน (ห่างตัวเมืองอุบลฯ ราว 80 กม.)'],
+    ['phanomrung', 'ปราสาทหินพนมรุ้ง', 'บุรีรัมย์', 'history', 'w', 1, '300–1,000 บาท/คน', 'พ.ย.–ก.พ. อากาศเย็นเดินชมสบาย', 'ปราสาทขอมโบราณบนยอดภูเขาไฟเก่า สถาปัตยกรรมหินทรายที่งดงาม'],
+    ['phimai', 'ปราสาทหินพิมาย', 'นครราชสีมา', 'history', 'w', 1, '300–1,000 บาท/คน', 'พ.ย.–ก.พ. อากาศเย็นเดินชมสบาย', 'ปราสาทหินขนาดใหญ่ในอุทยานประวัติศาสตร์ เป็นศูนย์กลางอารยธรรมขอมที่สำคัญในไทย'],
+    ['khaoyai', 'เขาใหญ่ (ฝั่งนครราชสีมา)', 'นครราชสีมา', 'mountain', 'r', 3, '3,000–6,000 บาท/คน (รวมที่พักรีสอร์ต)', 'มิ.ย.–ต.ค. ป่าเขียวและน้ำตกน้ำมาก', 'อุทยานแห่งชาติผืนป่าใหญ่ มีเส้นทางเดินป่า จุดชมสัตว์ป่า และน้ำตกหลายแห่ง', 'ปิดชั่วคราว 26–27 ก.ย. 2569 เพราะน้ำป่าและดินสไลด์ และมีรายงานว่าขยายเวลาปิดหลังสะพานน้ำตกเหวนรกถูกพัดหาย (ยังไม่ยืนยันจากต้นทาง) ควรตรวจสถานะก่อนไป'],
+    ['phrathatphanom', 'วัดพระธาตุพนม', 'นครพนม', 'temple', 'w', 1, '200–800 บาท/คน', 'ช่วงอากาศเย็น และช่วงงานนมัสการองค์พระธาตุต้นปี', 'พระธาตุศักดิ์สิทธิ์ริมโขง ศูนย์รวมศรัทธาของชาวอีสานและชาวลาว'],
+    ['tattone', 'น้ำตกตาดโตน', 'ชัยภูมิ', 'water', 'r', 1, '200–600 บาท/คน', 'มิ.ย.–ต.ค. น้ำมากและสวยที่สุด', 'น้ำตกหินชั้นใกล้ตัวเมือง เดินทางสะดวก ร่มรื่นด้วยต้นไม้ใหญ่'],
+    ['pahinngam', 'ทุ่งดอกกระเจียว ป่าหินงาม', 'ชัยภูมิ', 'nature', 'r', 1, '600–1,500 บาท/คน', 'ราว ก.ค.–ส.ค. ดอกกระเจียวบานเต็มทุ่ง', 'ทุ่งดอกกระเจียวบานท่ามกลางป่าและก้อนหินรูปร่างแปลกตา'],
+    ['eravan', 'ถ้ำเอราวัณ', 'หนองบัวลำภู', 'nature', 's', 1, '300–800 บาท/คน', 'ราว มี.ค.–พ.ค. ในถ้ำเย็นสบายแม้อากาศร้อน', 'ถ้ำใหญ่บนภูเขา มีบันไดขึ้นสู่ปากถ้ำและพระพุทธรูปขนาดใหญ่'],
+    ['phukumkhao', 'พิพิธภัณฑ์สิรินธร ภูกุ้มข้าว', 'กาฬสินธุ์', 'history', 'r', 1, '300–800 บาท/คน', 'ตลอดปี เหมาะช่วงฝนเพราะเที่ยวในอาคารได้เป็นส่วนใหญ่', 'พิพิธภัณฑ์ไดโนเสาร์และแหล่งขุดค้นฟอสซิล ชมกระดูกไดโนเสาร์จริง'],
+    ['salakeoku', 'ศาลาแก้วกู่', 'หนองคาย', 'temple', 'ws', 1, '200–600 บาท/คน', 'ตลอดปี ช่วงเช้าและเย็นแดดไม่แรง', 'สวนประติมากรรมปูนขนาดใหญ่ผสมความเชื่อพุทธและฮินดู ตั้งอยู่ใกล้ริมโขง'],
+    ['takla', 'หมู่บ้านช้าง บ้านตากลาง', 'สุรินทร์', 'nature', 'w', 1, '500–1,500 บาท/คน', 'ราว พ.ย. มีงานแสดงช้างประจำปี', 'ชุมชนคนเลี้ยงช้างที่ให้ชมวิถีชีวิตของคนกับช้าง'],
+    ['lankhuat', 'วัดป่ามหาเจดีย์แก้ว (วัดล้านขวด)', 'ศรีสะเกษ', 'temple', 'ws', 1, '200–600 บาท/คน', 'ตลอดปี ช่วงเช้าและเย็นแดดไม่แรง', 'วัดที่ประดับด้วยขวดแก้วนับล้านใบ ทั้งอาคารและสิ่งก่อสร้างในวัด'],
+    ['choengchum', 'พระธาตุเชิงชุม', 'สกลนคร', 'temple', 'wr', 1, '200–600 บาท/คน', 'ช่วงออกพรรษา (ต.ค.–พ.ย.) มีประเพณีแห่ปราสาทผึ้ง', 'พระธาตุเก่าแก่กลางเมืองสกลนคร ศูนย์รวมจิตใจของคนในจังหวัด'],
+    ['chaimongkol', 'พระมหาเจดีย์ชัยมงคล', 'ร้อยเอ็ด', 'temple', 'w', 1, '200–600 บาท/คน', 'ตลอดปี เหมาะช่วงเย็นที่อากาศเย็นลง', 'เจดีย์ขนาดใหญ่ที่วัดบูรพาภิราม เป็นสัญลักษณ์สำคัญของจังหวัด'],
+    ['nadun', 'พระธาตุนาดูน', 'มหาสารคาม', 'temple', 'w', 1, '200–600 บาท/คน', 'ตลอดปี ช่วงอากาศเย็นเดินชมสบาย', 'พุทธสถานสำคัญของจังหวัด ประดิษฐานพระบรมสารีริกธาตุ'],
+    ['phuphathoep', 'ภูผาเทิบ', 'มุกดาหาร', 'mountain', 'wr', 1, '400–1,200 บาท/คน', 'ก.ค.–ก.พ. ธรรมชาติเขียวและอากาศเย็น', 'อุทยานที่มีหินทรายรูปร่างคล้ายเพิงและลานหินกว้าง เหมาะกับเดินชมธรรมชาติและวิว'],
+    ['bangfai', 'ประเพณีบุญบั้งไฟ ยโสธร', 'ยโสธร', 'festival', 's', 1, '500–1,500 บาท/คน', 'สุดสัปดาห์ที่ 2 ของ พ.ค. (ปี 2569 จัด 8–10 พ.ค.) ส่วนบุญบั้งไฟกาฬสินธุ์จัดสุดสัปดาห์ที่ 3', 'งานประเพณีจุดบั้งไฟขอฝน ขบวนแห่สนุกสนาน เป็นหนึ่งในงานเด่นของอีสาน', 'ตรวจกำหนดการของปีนั้นกับ ททท. และยืนห่างจุดยิง (บั้งไฟแสนระเบิดที่ยโสธรเมื่อ 24 พ.ค. 2569 ช่างบาดเจ็บ 3 ราย)'],
+    ['ubolratana', 'เขื่อนอุบลรัตน์', 'ขอนแก่น', 'water', 'sw', 1, '400–1,200 บาท/คน', 'ช่วงเย็นชมพระอาทิตย์ตกริมอ่างเก็บน้ำ', 'อ่างเก็บน้ำขนาดใหญ่ ชมวิวพระอาทิตย์ตกและบรรยากาศริมน้ำ'],
+    ['phuruea', 'ภูเรือ', 'เลย', 'mountain', 'w', 2, '1,000–2,500 บาท/คน', 'ธ.ค.–ก.พ. ไปเช้ามืดเพื่อชมทะเลหมอก', 'ภูเขาสูงในจังหวัดเลยที่ขึ้นชื่อเรื่องทะเลหมอกและอากาศเย็นช่วงหน้าหนาว', 'ไม่มีจุดใดรับประกันว่าจะมีหมอก ควรเช็กพยากรณ์และประกาศอุทยานก่อนไป (PPTV 10 ก.ย. 2569)'],
+    ['phupapo', 'ภูป่าเป๊าะ', 'เลย', 'mountain', 'r', 1, '600–1,500 บาท/คน', 'ช่วงฤดูฝน ธรรมชาติเขียว (ททท. แนะนำในแคมเปญปี 2568)', 'ภูสูงกว่า 900 เมตร เดินทางขึ้นด้วยรถ "อีแต๊ก" ของชุมชน', 'อ้างอิงข่าว ททท. 21 ก.ค. 2568 (ไทยรัฐ) ควรตรวจเส้นทางและค่าบริการกับชุมชนก่อนไป'],
+    ['huaykratin', 'อ่างเก็บน้ำห้วยกระทิง', 'เลย', 'water', 's', 1, '300–800 บาท/คน', 'ช่วงร้อน (มี.ค.–พ.ค.) เล่นน้ำและกินข้าวบนแพ', 'อ่างเก็บน้ำที่มีแพไม้ไผ่และแพอาหาร เหมาะกับการหลบร้อน', 'จุดดับร้อนตามรายการ ททท. สำนักงานเลย (ไทยรัฐ ไม่ระบุปี) เวลาเปิดส่วนใหญ่ 08:00–18:00 ควรตรวจซ้ำ'],
+    ['kaengkudkhu', 'แก่งคุดคู้ เชียงคาน', 'เลย', 'water', 's', 1, '300–800 บาท/คน', 'ช่วงร้อน (มี.ค.–พ.ค.) น้ำโขงลดเห็นโขดหินและเล่นน้ำได้', 'แก่งหินริมโขงใกล้เมืองเชียงคาน เหมาะกับการดับร้อนตอนบ่ายถึงเย็น', 'จุดดับร้อนตามรายการ ททท. สำนักงานเลย (ไทยรัฐ ไม่ระบุปี) ควรตรวจเวลาเปิดซ้ำ'],
+    ['kaengtana', 'แก่งตะนะและสะพานแขวน', 'อุบลราชธานี', 'water', 'sw', 1, '200–600 บาท/คน', 'ฤดูแล้ง เห็นแก่งหินชัดที่สุด และชมพระอาทิตย์ตกบนสะพานแขวนได้', 'แก่งหินในแม่น้ำมูลที่โขงเจียม มีสะพานแขวนยาวเกือบ 300 เมตร', 'ค่าเข้า 40/10 บาท (ผู้ใหญ่/เด็กไทย) ตาม Trip.com 2569 ควรยืนยันกับกรมอุทยานฯ'],
+    ['phaluang', 'น้ำตกผาหลวง', 'อุบลราชธานี', 'water', 'r', 1, '300–800 บาท/คน', 'ฤดูฝนถึงปลายฝน น้ำมากและมีดอกไม้ป่า', 'น้ำตกสูงราว 20 เมตรในอำเภอศรีเมืองใหม่ เที่ยวต่อกับผาแต้มได้', 'อ้างอิงข่าว ททท. 21 ก.ค. 2568 (ไทยรัฐ) ส่วนดงนาทามปลายฝนต้องใช้รถ 4WD'],
+    ['phuphrao', 'วัดสิรินธรวรารามภูพร้าว และเขื่อนสิรินธร', 'อุบลราชธานี', 'temple', 'wr', 1, '200–700 บาท/คน', 'ตลอดปี เหมาะเป็นแผนสำรองวันฝนตกหรือแดดแรง', 'วัดบนเขาชมแม่น้ำโขง มีต้นกัลปพฤกษ์เรืองแสง ส่วนเขื่อนสิรินธรมี Skywalk', 'อ้างอิง Michelin Guide Thailand และ Trip.com'],
+    ['candle', 'งานแห่เทียนพรรษา อุบลราชธานี', 'อุบลราชธานี', 'festival', 'r', 2, '600–2,500 บาท/คน', 'ช่วงเข้าพรรษา (ก.ค.) ปี 2568 จัด 9–11 ก.ค. ปี 2569 จัด 25–31 ก.ค. วันงานเปลี่ยนทุกปี', 'ขบวนต้นเทียนขนาดใหญ่ที่ทุ่งศรีเมือง มีวันรวมเทียน ขบวนแห่ และไหลแห่เทียนเรืองแสง', 'ที่พักช่วงงานเต็มเร็วและราคาอาจไม่ใช่ราคาโลว์ซีซั่น ควรจองล่วงหน้า (ฐานเศรษฐกิจ 2569)'],
+    ['phitakhon', 'ผีตาโขน ด่านซ้าย', 'เลย', 'festival', 'r', 2, '800–2,000 บาท/คน', 'ตรวจวันงานของปีนั้นกับ ททท. สำนักงานเลย (ปี 2569 มีงาน Open House 11 ก.ค.)', 'ขบวนหน้ากากผีตาโขนสีสันสดใสที่ด่านซ้าย จังหวัดเลย', 'ที่พักด่านซ้ายเต็ม 100% ในงาน Open House ปี 2569 (MGR Online) ยังไม่พบวันจัดงานประเพณีหลักที่ยืนยันได้'],
+    ['nakhonboat', 'ไหลเรือไฟนครพนม', 'นครพนม', 'festival', 'w', 1, '600–1,800 บาท/คน', 'ช่วงออกพรรษา (ต.ค.) ปี 2569 จัด 16–27 ต.ค. ควรตรวจวันของปีถัดไป', 'ขบวนเรือไฟและการแสดงริมแม่น้ำโขงที่เทศบาลนครพนม', 'วันที่ปี 2569 มาจากแหล่งเดียว (แนวหน้า) ควรยืนยันกับ ททท. อีกครั้ง'],
+    ['ubonboat', 'ไหลเรือไฟและลอยกระทง ริมแม่น้ำมูล', 'อุบลราชธานี', 'festival', 'w', 1, '300–1,000 บาท/คน', 'ช่วงออกพรรษาถึงลอยกระทง (ต.ค.–พ.ย.)', 'งานประเพณีริมแม่น้ำมูลที่ท่าวัดหลวง–ท่าน้ำตลาดใหญ่ มีเรือไฟ กระทงใหญ่ และพลุ', 'ปี 2569 มีเรือไฟประกวด 18 ลำ กระทงใหญ่ 44 ใบ (เดลินิวส์ 27 ต.ค. 2569)'],
+    ['saisawan', 'น้ำตกสร้อยสวรรค์และน้ำตกแสงจันทร์ (ผาแต้ม)', 'อุบลราชธานี', 'water', 'r', 1, '300–800 บาท/คน', 'ฤดูฝน (ราว มิ.ย.–ก.ย.) น้ำมาก', 'น้ำตกในอุทยานแห่งชาติผาแต้ม เที่ยวต่อกับภาพเขียนสีและจุดชมวิวริมโขงได้', 'อ้างอิง Grab Blog (ผาแต้ม) และบันทึกวิจัย'],
+    ['dongnatham', 'ดงนาทาม', 'อุบลราชธานี', 'nature', 'rw', 1, '300–800 บาท/คน', 'ต.ค.–พ.ย. ดอกไม้ดินช่วงปลายฝนต้นหนาว', 'ทุ่งหินทรายในอุทยานผาแต้มที่มีดอกไม้ดินบานช่วงปลายฝน', 'ช่วงปลายฝนต้องใช้รถ 4WD (บันทึกวิจัย)'],
+    ['tatthong', 'น้ำตกทัตทอง', 'อุบลราชธานี', 'water', 'r', 1, '200–600 บาท/คน', 'มิ.ย.–ต.ค. น้ำมาก ไม่เหมาะหน้าร้อน', 'น้ำตกในอุบลราชธานี เหมาะกับช่วงฤดูฝน', 'อ้างอิง Trip.com (ช่วงแนะนำ มิ.ย.–ต.ค.)'],
+    ['wattungsri', 'วัดทุ่งศรีเมืองและวัดพระธาตุหนองบัว', 'อุบลราชธานี', 'temple', 'srw', 1, '200–600 บาท/คน', 'ตลอดปี เหมาะเป็นแผนสำรองวันฝนตก', 'วัดในเมืองอุบลฯ มีหอไตรกลางน้ำที่วัดทุ่งศรีเมือง', 'อ้างอิง Michelin Guide Thailand และ Trip.com'],
+    ['ubonwalking', 'ถนนคนเดินริมมูล', 'อุบลราชธานี', 'nature', 'srw', 1, '200–600 บาท/คน', 'เฉพาะสุดสัปดาห์', 'ถนนคนเดินริมแม่น้ำมูล มีอาหารถิ่น เช่น ก๋วยจั๊บอุบลและปากหม้อ', 'อ้างอิง Michelin Guide Thailand'],
+    ['kaengtadkha', 'แก่งตาดข่า (ท่าลี่)', 'เลย', 'water', 's', 1, '300–800 บาท/คน', 'ช่วงร้อนน้ำน้อย เห็นโขดหิน', 'แก่งหินริมน้ำที่อำเภอท่าลี่ ใช้ดับร้อนช่วงฤดูแล้ง', 'อยู่ในรายการจุดดับร้อนของ ททท. สำนักงานเลย (ไทยรัฐ ไม่ระบุปี) ตรวจเวลาเปิดซ้ำ'],
+    ['hadpakmak', 'หาดปากหมากและหาดนางคอย', 'เลย', 'water', 's', 1, '300–800 บาท/คน', 'ช่วงร้อน เล่นน้ำได้', 'หาดริมโขงที่ใช้เล่นน้ำดับร้อนช่วงหน้าร้อน', 'อยู่ในรายการจุดดับร้อนของ ททท. สำนักงานเลย (ไทยรัฐ ไม่ระบุปี) ตรวจเวลาเปิดซ้ำ'],
+    ['phanang', 'แพผานาง–ผาเกิ้ง', 'เลย', 'water', 's', 1, '300–800 บาท/คน', 'ช่วงร้อน นั่งแพกินข้าวริมน้ำ', 'แพอาหารริมน้ำ อำเภอเอราวัณ จังหวัดเลย', 'อยู่ในรายการจุดดับร้อนของ ททท. สำนักงานเลย (ไทยรัฐ ไม่ระบุปี) ตรวจเวลาเปิดซ้ำ'],
+    ['kaengsongkhon', 'น้ำตกแก่งสองคอน (ด่านซ้าย)', 'เลย', 'water', 's', 1, '300–800 บาท/คน', 'ช่วงร้อน เล่นน้ำดับร้อน', 'น้ำตกที่อำเภอด่านซ้าย จังหวัดเลย', 'อยู่ในรายการจุดดับร้อนของ ททท. สำนักงานเลย (ไทยรัฐ ไม่ระบุปี) ตรวจเวลาเปิดซ้ำ'],
+    ['nagacave', 'ถ้ำนาคา', 'บึงกาฬ', 'nature', 'r', 1, '300–1,000 บาท/คน', 'ช่วงฤดูฝน (ททท. แนะนำปี 2568)', 'ถ้ำบนภูเขา ต้องเดินขึ้นเขาประมาณ 4.5 กม.', 'อ้างอิงข่าว ททท. 21 ก.ค. 2568 (ไทยรัฐ) เหมาะกับผู้ที่เดินป่าได้'],
+    ['samwan', 'หินสามวาฬ', 'บึงกาฬ', 'nature', 'r', 1, '300–1,000 บาท/คน', 'ช่วงฤดูฝน', 'จุดท่องเที่ยวธรรมชาติในบึงกาฬ', 'พบเฉพาะชื่อในบันทึกวิจัย ยังไม่มีรายละเอียด ควรค้นเพิ่มก่อนเผยแพร่'],
+    ['phulangka', 'ภูลังกา', 'บึงกาฬ', 'mountain', 'r', 1, '500–1,500 บาท/คน', 'ช่วงฤดูฝน', 'ภูเขาในบึงกาฬ เหมาะกับสายธรรมชาติ', 'พบเฉพาะชื่อในบันทึกวิจัย ยังไม่มีรายละเอียด ควรค้นเพิ่มก่อนเผยแพร่'],
+    ['nagee', 'ถ้ำนาคี', 'นครพนม', 'nature', 'r', 1, '300–1,000 บาท/คน', 'ช่วงฤดูฝน (ททท. แนะนำปี 2568)', 'ถ้ำธรรมชาติในจังหวัดนครพนม', 'อ้างอิงข่าว ททท. 21 ก.ค. 2568 (ไทยรัฐ)'],
+    ['crane', 'ศูนย์เรียนรู้นกกระเรียนไทย', 'บุรีรัมย์', 'nature', 'srw', 1, '200–600 บาท/คน', 'ตลอดปี', 'ศูนย์เรียนรู้และอนุรักษ์นกกระเรียนไทย', 'เข้าฟรีตามข่าว ททท. ปี 2568 ควรตรวจซ้ำ'],
+    ['wangnamkhiao', 'วังน้ำเขียว', 'นครราชสีมา', 'nature', 'r', 2, '1,500–3,500 บาท/คน', 'ฤดูฝน ธรรมชาติเขียว', 'พื้นที่ภูเขาและรีสอร์ตที่แนะนำในช่วงฤดูฝน', 'อ้างอิงบันทึกวิจัย (ฤดูฝน)'],
+    ['kalasinbang', 'บุญบั้งไฟ กาฬสินธุ์ (พญาแถนน้อย)', 'กาฬสินธุ์', 'festival', 's', 1, '500–1,500 บาท/คน', 'สุดสัปดาห์ที่ 3 ของ พ.ค.', 'งานประเพณีบุญบั้งไฟของกาฬสินธุ์', 'อ้างอิง ททท. (Tourism Thailand: May) ยังไม่พบกำหนดการปี 2569 ควรตรวจก่อนเผยแพร่และยืนห่างจุดยิง'],
+    ['phayanak', 'บั้งไฟพญานาค', 'หนองคาย', 'festival', 'w', 1, '300–1,000 บาท/คน', 'ช่วงออกพรรษา (ราว ต.ค.) ปรากฏการณ์ไม่รับประกัน', 'ปรากฏการณ์ลูกไฟขึ้นจากแม่น้ำโขงที่คนเชื่อมโยงกับพญานาค', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['phochai', 'วัดโพธิ์ชัย (หลวงพ่อพระใส)', 'หนองคาย', 'temple', 'srw', 1, '200–600 บาท/คน', 'ตลอดปี', 'วัดสำคัญริมโขงในเมืองหนองคาย', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['thasadet', 'ตลาดท่าเสด็จ', 'หนองคาย', 'nature', 'srw', 1, '300–800 บาท/คน', 'ตลอดปี', 'ตลาดริมโขงที่นักท่องเที่ยวนิยมช้อปปิ้ง', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['najok', 'บ้านนาจอก (บ้านลุงโฮจิมินห์)', 'นครพนม', 'history', 'w', 1, '200–800 บาท/คน', 'ช่วงอากาศเย็น', 'ชุมชนไทย-เวียดนามและบ้านที่เกี่ยวข้องกับโฮจิมินห์', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['srisongrak', 'พระธาตุศรีสองรัก', 'เลย', 'temple', 'srw', 1, '200–600 บาท/คน', 'ตลอดปี', 'พระธาตุสำคัญของอำเภอด่านซ้าย', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['phusadokbua', 'อุทยานแห่งชาติภูสระดอกบัว', 'มุกดาหาร', 'nature', 'rw', 1, '400–1,200 บาท/คน', 'ฤดูฝนถึงหนาว ธรรมชาติเขียว', 'อุทยานที่มีน้ำตกและเส้นทางเดินชมธรรมชาติ', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['mukdahantower', 'หอแก้วมุกดาหาร', 'มุกดาหาร', 'mountain', 'w', 1, '200–600 บาท/คน', 'ช่วงเย็นชมวิวริมโขง', 'จุดชมวิวริมแม่น้ำโขงของจังหวัดมุกดาหาร', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['nonghan', 'หนองหาร', 'สกลนคร', 'nature', 'w', 1, '200–800 บาท/คน', 'ช่วงเช้าและเย็น', 'แหล่งน้ำขนาดใหญ่ของสกลนคร ชมพระอาทิตย์ตกและบรรยากาศริมน้ำ', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['thamkham', 'วัดถ้ำขาม', 'สกลนคร', 'temple', 'srw', 1, '200–600 บาท/คน', 'ตลอดปี', 'วัดป่าในเขตเทือกเขาภูพาน', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['phuphrabat', 'อุทยานประวัติศาสตร์ภูพระบาท', 'อุดรธานี', 'history', 'w', 1, '300–1,000 บาท/คน', 'ช่วงอากาศเย็น เดินชมสบาย', 'แหล่งโบราณสถานและลานหินรูปร่างแปลกตา', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['thamklong', 'วัดถ้ำกลองเพล', 'หนองบัวลำภู', 'temple', 'srw', 1, '200–600 บาท/คน', 'ตลอดปี', 'วัดบนภูเขาในหนองบัวลำภู', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['phukao', 'อุทยานแห่งชาติภูเก้า–ภูพานคำ', 'หนองบัวลำภู', 'mountain', 'rw', 1, '400–1,200 บาท/คน', 'ฤดูฝนถึงหนาว', 'อุทยานภูเขาในหนองบัวลำภู', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['kaennakhon', 'พระมหาธาตุแก่นนคร', 'ขอนแก่น', 'temple', 'srw', 1, '200–600 บาท/คน', 'ตลอดปี ชมช่วงเย็นสบาย', 'เจดีย์สำคัญริมบึงแก่นนคร', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['phuwiang', 'อุทยานแห่งชาติภูเวียง (ไดโนเสาร์)', 'ขอนแก่น', 'history', 'rw', 1, '300–1,000 บาท/คน', 'ฤดูฝนถึงหนาว', 'แหล่งขุดค้นฟอสซิลไดโนเสาร์', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['silkfest', 'งานไหมและผูกเสี่ยว', 'ขอนแก่น', 'festival', 'w', 1, '300–1,000 บาท/คน', 'ราว ธ.ค. ตรวจวันที่ปีนั้น', 'งานประเพณีผ้าไหมและการผูกเสี่ยวของขอนแก่น', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['kusantarat', 'กู่สันตรัตน์', 'มหาสารคาม', 'history', 'w', 1, '200–600 บาท/คน', 'ช่วงอากาศเย็น', 'โบราณสถานขอมในมหาสารคาม', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['phalanchai', 'บึงพลาญชัย', 'ร้อยเอ็ด', 'nature', 'srw', 1, '200–600 บาท/คน', 'ช่วงเช้าและเย็น', 'บึงกลางเมืองร้อยเอ็ด เหมาะกับเดินเล่นและปั่นจักรยาน', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['lampao', 'เขื่อนลำปาว', 'กาฬสินธุ์', 'water', 'sw', 1, '300–1,000 บาท/คน', 'ช่วงเย็นชมพระอาทิตย์ตก', 'อ่างเก็บน้ำขนาดใหญ่ของกาฬสินธุ์', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['phraewa', 'ผ้าไหมแพรวา', 'กาฬสินธุ์', 'nature', 'srw', 1, '300–1,500 บาท/คน', 'ตลอดปี', 'ชุมชนทอผ้าไหมแพรวาของกาฬสินธุ์', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['mueangtam', 'ปราสาทเมืองต่ำ', 'บุรีรัมย์', 'history', 'w', 1, '300–1,000 บาท/คน', 'ช่วงอากาศเย็น เดินชมสบาย', 'ปราสาทหินขอมในบุรีรัมย์', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['sikhoraphum', 'ปราสาทศีขรภูมิ', 'สุรินทร์', 'history', 'w', 1, '200–800 บาท/คน', 'ช่วงอากาศเย็น เดินชมสบาย', 'ปราสาทขอมในสุรินทร์', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['surinelephant', 'งานช้างสุรินทร์', 'สุรินทร์', 'festival', 'w', 1, '500–1,500 บาท/คน', 'ราว พ.ย. ตรวจวันที่ปีนั้น', 'งานแสดงช้างประจำปีของสุรินทร์', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['sakamphaeng', 'ปราสาทสระกำแพงใหญ่', 'ศรีสะเกษ', 'history', 'w', 1, '200–800 บาท/คน', 'ช่วงอากาศเย็น เดินชมสบาย', 'ปราสาทขอมในศรีสะเกษ', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['saithong', 'อุทยานแห่งชาติไทรทอง', 'ชัยภูมิ', 'nature', 'r', 1, '500–1,500 บาท/คน', 'ราว ก.ค.–ส.ค. ช่วงดอกกระเจียวบาน', 'อุทยานที่มีทุ่งดอกกระเจียวในช่วงฤดูฝน', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่'],
+    ['suranari', 'อนุสาวรีย์ท้าวสุรนารี', 'นครราชสีมา', 'history', 'srw', 1, '200–600 บาท/คน', 'ตลอดปี', 'อนุสาวรีย์สำคัญในตัวเมืองนครราชสีมา', 'ยังไม่ได้ตรวจแหล่งอ้างอิงในรอบนี้ (ข้อมูลทั่วไป) ควรยืนยันวันเวลา ค่าเข้า และสถานะเปิด-ปิดก่อนเผยแพร่']
+  ].map(function (r) { return { id: r[0], name: r[1], provs: [r[2]], type: r[3], seasons: S(r[4]), budget: r[5], cost: r[6], when: r[7], blurb: r[8], note: r[9] || '' }; });
+
+  var PROGRAMS = [
+    ['ทะเลบัวแดงและบ้านเชียง', 1, 'อุดรธานี', 'ทะเลบัวแดง → พิพิธภัณฑ์บ้านเชียง', 'w', 1, '800–1,500 บาท/คน', 'ออกเช้าชมบัวบาน แล้วต่อด้วยโบราณคดีบ้านเชียง กลับถึงในเมืองก่อนค่ำ'],
+    ['ตามรอยไดโนเสาร์ กาฬสินธุ์', 1, 'กาฬสินธุ์', 'พิพิธภัณฑ์สิรินธร ภูกุ้มข้าว → ชมนิทรรศการและแหล่งขุดค้น', 'r', 1, '700–1,300 บาท/คน', 'โปรแกรมวันเดียวที่ไม่ต้องกังวลเรื่องฝนมากนัก เหมาะกับครอบครัวและเด็ก'],
+    ['เย็นฉ่ำในถ้ำเอราวัณ', 1, 'หนองบัวลำภู', 'ถ้ำเอราวัณ → ตลาดและร้านอาหารพื้นถิ่น', 's', 1, '600–1,200 บาท/คน', 'หลบแดดหน้าร้อนในถ้ำบนภูเขา ใช้เวลาครึ่งวันถึงหนึ่งวัน'],
+    ['ภูกระดึง เดินขึ้นชมทะเลหมอก', 2, 'เลย', 'เดินขึ้นภูกระดึง → จุดชมพระอาทิตย์ตก → ชมพระอาทิตย์ขึ้น', 'w', 2, '1,800–3,000 บาท/คน', 'ขึ้นภูตอนเช้า พักบนภู 1 คืน แล้วเดินลงในวันถัดไป'],
+    ['ป่าหินงามและตาดโตน', 2, 'ชัยภูมิ', 'น้ำตกตาดโตน → ทุ่งดอกกระเจียว ป่าหินงาม', 'r', 2, '1,500–2,800 บาท/คน', 'เที่ยวน้ำตกและทุ่งดอกไม้ในหน้าฝน พัก 1 คืน'],
+    ['แม่น้ำโขงฝั่งอุบลฯ', 2, 'อุบลราชธานี', 'แก่งตะนะและสะพานแขวน → ผาชะนะได (แสงแรก) → ผาแต้ม → สามพันโบก', 'sw', 2, '1,800–3,200 บาท/คน', 'วันแรกเข้าโขงเจียมและชมพระอาทิตย์ตกที่สะพานแขวน วันถัดไปตื่นเช้าชมแสงแรกที่ผาชะนะไดและภาพเขียนสีที่ผาแต้ม แล้วไปสามพันโบกช่วงเย็นราว 17:00 หน้าร้อนอุณหภูมิ 38–40 °C ควรเที่ยวเช้า–เย็น'],
+    ['ปราสาทขอมอีสานใต้', 3, 'นครราชสีมา,บุรีรัมย์,สุรินทร์', 'ปราสาทหินพิมาย → ปราสาทหินพนมรุ้ง → หมู่บ้านช้าง บ้านตากลาง', 'w', 2, '4,000–6,500 บาท/คน', 'เส้นทางประวัติศาสตร์ขอมและวิถีชุมชนในช่วงอากาศเย็น'],
+    ['เลียบโขง หนองคาย–บึงกาฬ–นครพนม', 3, 'หนองคาย,บึงกาฬ,นครพนม', 'ศาลาแก้วกู่ → ภูทอก → วัดพระธาตุพนม', 'w', 2, '4,500–7,000 บาท/คน', 'ตามลำน้ำโขงผ่านวัด ภูเขา และเมืองริมน้ำ'],
+    ['เขาใหญ่และพิมายหน้าฝน', 3, 'นครราชสีมา', 'เขาใหญ่ (ฝั่งนครราชสีมา) → ปราสาทหินพิมาย', 'r', 3, '6,500–9,500 บาท/คน', 'พักรีสอร์ต เดินป่าและชมน้ำตกช่วงป่าเขียว ก่อนปิดท้ายด้วยโบราณสถาน อุทยานเขาใหญ่เคยปิดชั่วคราวช่วงน้ำป่า (ก.ย. 2569) ควรตรวจสถานะก่อนไป'],
+    ['เทียนพรรษาอุบลฯ + ผาแต้ม', 2, 'อุบลราชธานี', 'ทุ่งศรีเมือง/วัดทุ่งศรีเมือง/วัดพระธาตุหนองบัว → ผาแต้ม (ภาพเขียนสี น้ำตกสร้อยสวรรค์)', 'r', 2, '1,800–3,500 บาท/คน', 'วันแรกชมต้นเทียนในเมือง ก๋วยจั๊บ ปากหม้อ และถนนคนเดินริมมูล (สุดสัปดาห์) วันที่สองเช้าไปผาแต้ม แผนสำรองในร่มคือพิพิธภัณฑ์อุบลฯ ที่พักช่วงงานเต็มเร็ว ควรจองล่วงหน้า'],
+    ['ธรรมชาติและวัฒนธรรมอุบลฯ', 3, 'อุบลราชธานี', 'ในเมืองอุบลฯ → ผาแต้ม + น้ำตกผาหลวง → วัดพระธาตุหนองบัว / กิจกรรมทำเทียน', 'r', 2, '4,000–7,000 บาท/คน', 'วันแรกเที่ยวในเมือง วันที่สองเที่ยวธรรมชาติที่ผาแต้มและน้ำตกผาหลวง วันสุดท้ายวัดและกิจกรรมทำเทียน ถ้าไปดงนาทามปลายฝน (ต.ค.) ต้องใช้รถ 4WD'],
+    ['ผาชะนะไดและโขงเจียมหน้าหนาว', 2, 'อุบลราชธานี', 'เมืองอุบลฯ → โขงเจียม → ผาชะนะได (แสงแรก) → ผาแต้ม', 'w', 2, '1,800–3,200 บาท/คน', 'เหมาะ ธ.ค.–ก.พ. ต้องขับรถหรือเช่ารถ เพราะไม่มีรถประจำทางเข้าอุทยาน ระยะทางจากเมืองอุบลฯ ราว 80 กม. ใช้เวลาประมาณ 1.5 ชม.'],
+    ['เชียงคานและภูเรือ ทะเลหมอก', 2, 'เลย', 'เชียงคาน ถนนคนเดินและแม่น้ำโขง → ภูเรือ ชมทะเลหมอกยามเช้า', 'w', 2, '1,800–3,800 บาท/คน', 'พักริมโขงคืนแรก (ราคาเริ่มต้นราว 794–1,950 บาท/คืน นอกไฮซีซั่น) แล้วออกเช้ามืดไปภูเรือ ทะเลหมอกไม่รับประกันทุกวัน'],
+    ['ดับร้อนเลย–เชียงคาน', 2, 'เลย', 'อ่างเก็บน้ำห้วยกระทิง → หาดปากหมาก → เชียงคาน', 's', 1, '1,200–2,500 บาท/คน', 'เล่นน้ำและกินข้าวบนแพตอนกลางวัน เย็นเดินเมืองเชียงคาน จุดดับร้อนส่วนใหญ่เปิด 08:00–18:00 ควรตรวจเวลาก่อนไป'],
+    ['บุญบั้งไฟยโสธร', 3, 'ยโสธร', 'ชมบั้งไฟตกแต่งและงานภาคค่ำ → ขบวนแห่และยิงบั้งไฟ → เดินทางกลับ', 's', 2, '3,500–6,500 บาท/คน', 'งานจัดสุดสัปดาห์ที่ 2 ของ พ.ค. (ปี 2569 คือ 8–10 พ.ค.) ควรจองที่พักล่วงหน้า และยืนห่างจุดยิงบั้งไฟ']
+  ].map(function (r, n) { return { id: 'program-' + (n + 1), name: r[0], days: r[1], provs: r[2].split(','), stops: r[3], seasons: S(r[4]), budget: r[5], cost: r[6], blurb: r[7] }; });
+
+  var STAYS = [
+    ['บ้านพักและลานกางเต็นท์ อุทยานแห่งชาติภูกระดึง', 'เลย', 'ที่พักอุทยาน', 'w', 1, '300–1,500 บาท/คืน', 'ภูกระดึง', 'ที่พักบนพื้นที่สูง เหมาะกับสายเดินป่า อากาศเย็นตอนเช้า'],
+    ['เกสต์เฮาส์ริมโขง เชียงคาน', 'เลย', 'เกสต์เฮาส์ริมโขง', 'w', 1, '470–1,200 บาท/คืน (ราคาเริ่มต้น พ.ค. 2569 หน้าหนาวสูงกว่า)', 'เชียงคาน', 'บ้านไม้ริมน้ำ เดินไปใส่บาตรและถนนคนเดินได้'],
+    ['โรงแรมริมโขง เชียงคาน', 'เลย', 'โรงแรมริมโขง', 'w', 2, 'ราว 1,750 บาท/คืนขึ้นไป (ราคาเริ่มต้น พ.ค. 2569 หน้าหนาวสูงกว่า)', 'เชียงคาน', 'โรงแรมริมแม่น้ำโขง ชมวิวยามเช้า'],
+    ['รีสอร์ตวิวเขา ใกล้เขาใหญ่', 'นครราชสีมา', 'รีสอร์ต', 'r', 3, '3,000–7,000 บาท/คืน', 'เขาใหญ่', 'รีสอร์ตท่ามกลางธรรมชาติ ฟังเสียงฝนและชมป่าเขียว'],
+    ['ที่พักใกล้ปราสาทหินพนมรุ้ง', 'บุรีรัมย์', 'โฮมสเตย์และโรงแรมขนาดเล็ก', 'w', 1, '500–1,200 บาท/คืน', 'ปราสาทหินพนมรุ้ง', 'ที่พักเรียบง่าย เหมาะกับการขึ้นปราสาทตอนเช้า'],
+    ['แพและรีสอร์ตริมโขง หนองคาย', 'หนองคาย', 'แพและรีสอร์ตริมน้ำ', 'ws', 2, '900–2,500 บาท/คืน', 'ศาลาแก้วกู่', 'พักริมแม่น้ำโขง ชมวิวพระอาทิตย์ตก'],
+    ['ที่พักโขงเจียม (โฮมสเตย์ ถึงรีสอร์ตริมโขง)', 'อุบลราชธานี', 'โฮมสเตย์และรีสอร์ตริมโขง', 'sw', 2, '300–3,500 บาท/คืน (โฮมสเตย์ 300–600 | รีสอร์ตกลาง 800–2,000 | รีสอร์ตสูง 1,500–3,500 ตาม Trip.com 2569)', 'ผาแต้ม และสามพันโบก', 'ใกล้จุดชมพระอาทิตย์ขึ้นและแก่งหินกลางโขง ช่วงหน้าร้อนที่พักถูกและคนน้อย แต่อากาศ 38–40 °C'],
+    ['โฮมสเตย์ชุมชน บ้านตากลาง', 'สุรินทร์', 'โฮมสเตย์ชุมชน', 'w', 1, '300–800 บาท/คืน', 'หมู่บ้านช้าง บ้านตากลาง', 'พักกับชุมชนคนเลี้ยงช้าง สัมผัสวิถีชีวิตท้องถิ่น'],
+    ['บ้านพักและลานกางเต็นท์ ใกล้ป่าหินงาม', 'ชัยภูมิ', 'ลานกางเต็นท์และบ้านพัก', 'r', 1, '200–1,000 บาท/คืน', 'ทุ่งดอกกระเจียว ป่าหินงาม', 'พักใกล้ทุ่งดอกกระเจียวช่วงฤดูฝน']
+  ].map(function (r, n) { return { id: 'stay-' + (n + 1), name: r[0], provs: [r[1]], type: r[2], seasons: S(r[3]), budget: r[4], cost: r[5], near: r[6], blurb: r[7] }; });
+
+  /* ตำแหน่งสถานที่บนแผนที่ (พิกัด SVG แปลงจากละติจูด/ลองจิจูดโดยประมาณ แก้ได้ที่นี่ รูปแบบ id:[x,y]) */
+  var PT = {phukradueng:[278.4,236.1],chiangkhan:[269.0,180.5],phuthok:[401.7,163.9],redlotus:[350.6,216.9],banchiang:[363.0,202.8],samphanbok:[502.7,328.8],phatam:[497.7,340.7],phanomrung:[345.9,387.3],phimai:[317.0,342.2],khaoyai:[258.9,389.2],phrathatphanom:[455.1,232.2],tattone:[289.6,302.6],pahinngam:[251.7,298.7],eravan:[307.1,224.1],phukumkhao:[369.9,252.4],salakeoku:[336.7,178.1],takla:[392.9,338.4],lankhuat:[435.2,365.9],choengchum:[424.1,219.8],chaimongkol:[388.5,289.1],nadun:[354.3,292.3],phuphathoep:[457.2,259.0],bangfai:[420.2,305.0],ubolratana:[324.5,242.5],phuruea:[254.5,195.5],phupapo:[279.4,213.8],huaykratin:[272.5,210.8],kaengkudkhu:[275.0,176.0],kaengtana:[505.5,351.1],phaluang:[491.2,349.9],phuphrao:[497.4,375.5],candle:[457.8,345.8],phitakhon:[235.8,211.3],nakhonboat:[458.6,209.4],ubonboat:[470.7,344.2],saisawan:[496.7,333.3],dongnatham:[503.6,336.2],tatthong:[481.9,353.1],wattungsri:[464.7,348.7],ubonwalking:[463.8,341.3],kaengtadkha:[247.6,192.6],hadpakmak:[268.1,173.0],phanang:[267.2,223.3],kaengsongkhon:[236.8,218.7],nagacave:[394.8,161.0],samwan:[394.8,148.5],phulangka:[411.4,174.8],nagee:[432.1,190.1],crane:[354.3,357.6],wangnamkhiao:[279.3,394.6],kalasinbang:[379.8,264.9],phayanak:[335.8,170.7],phochai:[342.7,173.6],thasadet:[337.7,185.5],najok:[457.7,201.9],srisongrak:[242.7,214.2],phusadokbua:[450.3,256.1],mukdahantower:[451.3,263.6],nonghan:[417.2,216.9],thamkham:[410.3,225.2],phuphrabat:[317.0,190.1],thamklong:[300.2,221.2],phukao:[301.1,228.6],kaennakhon:[344.1,267.5],phuwiang:[308.9,247.6],silkfest:[337.2,264.5],kusantarat:[360.5,274.4],phalanchai:[395.4,292.1],lampao:[376.8,255.3],phraewa:[386.7,267.8],mueangtam:[352.8,390.2],sikhoraphum:[397.9,359.5],surinelephant:[378.6,363.9],sakamphaeng:[429.0,376.7],saithong:[272.2,301.9],suranari:[292.1,358.2]};
+
+  /* ---------- ตัวช่วย ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function thai(a, b) { return a.localeCompare(b, 'th'); }
+  function sn(s) { return SEASON[s]; }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function card(k, i, num) {
+    var cls, tags, meta, body, label, more;
+    if (k === 'place') {
+      cls = TYPE[i.type][1]; tags = [TYPE[i.type][0]].concat(i.seasons.map(sn)); meta = i.provs.join(', ');
+      body = '<p class="clamp">' + esc(i.blurb) + '</p>'; label = 'งบประมาณโดยประมาณ: '; more = 'ช่วงแนะนำ: ' + i.when + (i.note ? ' | หมายเหตุ: ' + i.note : '');
+    } else if (k === 'program') {
+      cls = SCLS[i.seasons[0]]; tags = [DUR[i.days]].concat(i.seasons.map(sn)); meta = 'จังหวัด: ' + i.provs.join(', ');
+      body = '<p class="meta">สถานที่: ' + esc(i.stops) + '</p>'; label = 'งบประมาณโดยประมาณ: '; more = i.blurb;
+    } else {
+      cls = 't-stay'; tags = [i.type].concat(i.seasons.map(sn)); meta = i.provs.join(', ') + ' | ใกล้ ' + i.near;
+      body = '<p class="clamp">' + esc(i.blurb) + '</p>'; label = 'ราคาโดยประมาณ: '; more = 'เหมาะกับช่วง: ' + i.seasons.map(sn).join(', ') + ' | ' + BUDGET[i.budget];
+    }
+    return '<article class="card"' + (k === 'place' ? ' data-pid="' + i.id + '"' : '') + '><div class="ph ' + cls + '" style="--img:url(images/' + i.id + '.jpg)' + (cls === 't-temple' ? ',url(images/wad.jpg)' : '') + '" role="img" aria-label="ภาพประกอบ ' + esc(i.name) + '"></div><div class="cbody">' +
+      '<div class="chips">' + (num ? '<span class="chip pnum">จุดที่ ' + num + ' บนแผนที่</span>' : '') + tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<h3>' + esc(i.name) + '</h3><p class="meta">' + esc(meta) + '</p>' + body +
+      '<p class="cost"><strong>' + label + '</strong>' + esc(i.cost) + ' (' + BUDGET[i.budget] + ')</p>' +
+      '<button type="button" class="tog" aria-expanded="false">ดูรายละเอียด</button><p class="more" hidden>' + esc(more) + '</p></div></article>';
+  }
+  function cardsFor(k) { return function (i) { return card(k, i); }; }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.tog') : null;
+    if (!b) return;
+    var open = b.getAttribute('aria-expanded') === 'true', m = b.nextElementSibling;
+    b.setAttribute('aria-expanded', String(!open)); m.hidden = open; b.textContent = open ? 'ดูรายละเอียด' : 'ซ่อนรายละเอียด';
+  });
+
+  /* ---------- ตัวกรอง: ฤดู + จังหวัด + ประเภท + งบ (ใช้ร่วมกันได้) ---------- */
+  var s1 = $('s1'), s2 = $('s2'), s3 = $('s3'), s4 = $('s4');
+  var f = { season: 'all', prov: 'all', type: 'all', budget: 'all', dur: 'all' };
+  var LIMIT = 4, showAll = false;   // แสดงสถานที่ก่อน 4 แห่ง กด "ดูเพิ่มเติม" เพื่อดูทั้งหมด
+  var names = MAP.map(function (p) { return p.n; }).sort(thai);
+  s2.innerHTML += names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+  s3.innerHTML += Object.keys(TYPE).map(function (k) { return '<option value="' + k + '">' + TYPE[k][0] + '</option>'; }).join('');
+  $('st-places').textContent = PLACES.length; $('st-stays').textContent = STAYS.length;
+
+  function ok(i) {
+    return (f.season === 'all' || i.seasons.indexOf(f.season) > -1) && (f.prov === 'all' || i.provs.indexOf(f.prov) > -1) && (f.budget === 'all' || String(i.budget) === f.budget);
+  }
+  function fill(id, list, kind, what) {
+    $(id).innerHTML = list.length ? list.map(cardsFor(kind)).join('') :
+      '<div class="empty" style="grid-column:1/-1"><strong>ไม่พบ' + what + 'ตามเงื่อนไขที่เลือก</strong>ลองเปลี่ยนฤดูกาล จังหวัด หรืองบประมาณ หรือกด "ล้างตัวกรอง"</div>';
+    return list.length;
+  }
+  function renderLists() {
+    var pl = PLACES.filter(function (i) { return ok(i) && (f.type === 'all' || i.type === f.type); });
+    fill('rgrid', showAll ? pl : pl.slice(0, LIMIT), 'place', 'สถานที่ท่องเที่ยว');
+    var n = pl.length, mb = $('rmore');
+    mb.hidden = n <= LIMIT;
+    mb.textContent = showAll ? 'แสดงน้อยลง' : 'ดูเพิ่มเติม (อีก ' + (n - LIMIT) + ' แห่ง)';
+    mb.setAttribute('aria-expanded', String(showAll));
+    var p = fill('pgrid', PROGRAMS.filter(function (i) { return ok(i) && (f.dur === 'all' || String(i.days) === f.dur); }), 'program', 'โปรแกรมท่องเที่ยว');
+    var s = fill('sgrid', STAYS.filter(ok), 'stay', 'ที่พัก');
+    $('rcount').textContent = 'พบ ' + n + ' สถานที่ | ' + p + ' โปรแกรม | ' + s + ' ที่พัก (ตัวกรองใช้กับโปรแกรมและที่พักด้วย ยกเว้นประเภทสถานที่)';
+  }
+  function readFilters() { showAll = false; f.season = s1.value; f.prov = s2.value; f.type = s3.value; f.budget = s4.value; renderLists(); }
+  function setTabs(d) {
+    f.dur = d;
+    Array.prototype.forEach.call($('ptabs').children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-d') === d)); });
+  }
+  function resetFilters() { s1.value = s2.value = s3.value = s4.value = 'all'; setTabs('all'); readFilters(); }
+
+  [s1, s2, s3, s4].forEach(function (s) { s.addEventListener('change', readFilters); });
+  $('sform').addEventListener('submit', function (e) {
+    e.preventDefault(); readFilters();
+    $('results').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+  $('rreset').addEventListener('click', resetFilters);
+  $('rmore').addEventListener('click', function () {
+    showAll = !showAll; renderLists();
+    if (!showAll) $('results').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-reset]'), function (a) { a.addEventListener('click', resetFilters); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-season]'), function (a) {
+    a.addEventListener('click', function () { s1.value = a.getAttribute('data-season'); readFilters(); });
+  });
+  $('ptabs').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { setTabs(b.getAttribute('data-d')); renderLists(); } });
+
+  /* ---------- แผนที่ภาคอีสาน ---------- */
+  var svg = $('tmap'), box = $('mapbox'), gprov = $('gprov'), gdots = $('gdots'), gpins = $('gpins'), lsel = $('lsel'), lhov = $('lhov');
+  var psel = $('psel'), mhead = $('mhead'), mchips = $('mchips'), mlist = $('mlist');
+  var NS = 'http://www.w3.org/2000/svg';
+  var byName = {}, paths = {}, dots = {}, hasData = {};
+  MAP.forEach(function (p) { byName[p.n] = p; });
+  PLACES.concat(PROGRAMS, STAYS).forEach(function (i) { i.provs.forEach(function (n) { hasData[n] = true; }); });
+
+  MAP.forEach(function (p) {
+    var el = document.createElementNS(NS, 'path');
+    el.setAttribute('d', p.d); el.setAttribute('class', 'prov reg'); el.setAttribute('data-n', p.n);
+    gprov.appendChild(el); paths[p.n] = el;
+    if (hasData[p.n]) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', p.c[0]); c.setAttribute('cy', p.c[1]); c.setAttribute('class', 'dot');
+      gdots.appendChild(c); dots[p.n] = c;
+    }
+  });
+  psel.innerHTML = '<option value="">ทุกจังหวัดในภาคอีสาน</option>' + names.map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+  mchips.innerHTML = names.map(function (n) {
+    return '<button type="button" data-p="' + esc(n) + '" class="' + (hasData[n] ? 'has' : '') + '" aria-pressed="false">' + esc(n) + '</button>';
+  }).join('');
+
+  var cur = null, target = null, raf = 0;
+  function unionBox(list, pad) {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    list.forEach(function (p) { x0 = Math.min(x0, p.b[0]); y0 = Math.min(y0, p.b[1]); x1 = Math.max(x1, p.b[2]); y1 = Math.max(y1, p.b[3]); });
+    pad = pad || 12; return [x0 - pad, y0 - pad, x1 + pad, y1 + pad];
+  }
+  function viewBox() { return state.prov ? unionBox([byName[state.prov]], 24) : unionBox(MAP); }
+  function fitBox(b) {
+    var cw = box.clientWidth || 420, ch = box.clientHeight || 460, ar = cw / ch;
+    var w = b[2] - b[0], h = b[3] - b[1], cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    if (w / h < ar) w = h * ar; else h = w / ar;
+    return [cx - w / 2, cy - h / 2, w, h];
+  }
+  function apply() {
+    svg.setAttribute('viewBox', cur.join(' '));
+    var cw = box.clientWidth || 420, k = cur[2] / cw, fs = 13 * k;
+    [lsel, lhov].forEach(function (t) {
+      t.setAttribute('font-size', fs); t.setAttribute('stroke-width', 4 * k);
+      if (t._p) t.setAttribute('y', t._p.c[1] + 17 * k);
+    });
+    Object.keys(dots).forEach(function (n) { dots[n].setAttribute('r', 3 * k); });
+    Array.prototype.forEach.call(gpins.children, function (g) {
+      g.firstChild.setAttribute('r', 10 * k); g.lastChild.setAttribute('font-size', 11 * k); g.lastChild.setAttribute('dy', 3.8 * k);
+    });
+  }
+  function zoomTo(b, instant) {
+    target = fitBox(b); cancelAnimationFrame(raf);
+    if (instant || reduce || !cur) { cur = target.slice(); apply(); return; }
+    var from = cur.slice(), t0 = null;
+    (function step(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / 320); k = 1 - Math.pow(1 - k, 3);
+      cur = from.map(function (v, i) { return v + (target[i] - v) * k; });
+      apply();
+      if (k < 1) raf = requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  var state = { prov: null };
+  function setLabel(t, p) {
+    t._p = p || null; t.textContent = p ? p.n : '';
+    if (p) { t.setAttribute('x', p.c[0]); t.setAttribute('y', p.c[1] + 17 * (cur ? cur[2] / (box.clientWidth || 420) : 1)); }
+  }
+
+  function render(instant) {
+    var sel = state.prov;
+    psel.value = sel || '';
+    Array.prototype.forEach.call(mchips.children, function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-p') === sel)); });
+    MAP.forEach(function (p) {
+      var el = paths[p.n], cls = 'prov reg';
+      if (p.n === sel) { cls = 'prov sel'; gprov.appendChild(el); }
+      else if (sel) cls = 'prov dim';
+      el.setAttribute('class', cls);
+    });
+    setLabel(lsel, sel ? byName[sel] : null); setLabel(lhov, null);
+    drawPins(sel);
+    zoomTo(viewBox(), instant);
+    renderPanel();
+  }
+
+  function drawPins(sel) {
+    gpins.innerHTML = '';
+    Object.keys(dots).forEach(function (n) { dots[n].style.display = n === sel ? 'none' : ''; });
+    lsel.style.display = 'none';
+    if (!sel) { lsel.style.display = ''; return; }
+    PLACES.filter(function (i) { return i.provs.indexOf(sel) > -1 && PT[i.id]; }).forEach(function (i, idx) {
+      var g = document.createElementNS(NS, 'g'), c = document.createElementNS(NS, 'circle'), t = document.createElementNS(NS, 'text'), tt = document.createElementNS(NS, 'title');
+      g.setAttribute('class', 'pin'); g.setAttribute('data-pid', i.id);
+      c.setAttribute('cx', PT[i.id][0]); c.setAttribute('cy', PT[i.id][1]);
+      t.setAttribute('x', PT[i.id][0]); t.setAttribute('y', PT[i.id][1]); t.textContent = idx + 1;
+      tt.textContent = (idx + 1) + '. ' + i.name + ' (ตำแหน่งโดยประมาณ)';
+      g.appendChild(tt); g.appendChild(c); g.appendChild(t); gpins.appendChild(g);
+    });
+    lsel.style.display = gpins.children.length ? 'none' : '';
+    // ให้ circle/text เป็นลูกตัวแรก/ตัวสุดท้ายตามที่ apply() ใช้ปรับขนาด
+    Array.prototype.forEach.call(gpins.children, function (g) { g.insertBefore(g.querySelector('circle'), g.firstChild); });
+  }
+  function hotPin(id, on) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pid="' + id + '"]'), function (e) { e.classList.toggle('hot', on); });
+  }
+
+  function renderPanel() {
+    var sel = state.prov, head, html = '';
+    if (sel) {
+      var has = function (i) { return i.provs.indexOf(sel) > -1; };
+      var pl = PLACES.filter(has), pr = PROGRAMS.filter(has), st = STAYS.filter(has);
+      head = '<span class="eyebrow">จังหวัด</span><h3>' + esc(sel) + '</h3><p class="muted">ภาคตะวันออกเฉียงเหนือ | ' + pl.length + ' สถานที่ · ' + pr.length + ' โปรแกรม · ' + st.length + ' ที่พัก</p>';
+      var all = pl.map(function (i, n) { return card('place', i, PT[i.id] ? n + 1 : 0); }).concat(pr.map(cardsFor('program')), st.map(cardsFor('stay')));
+      html = all.length ? '<div class="mgrid">' + all.join('') + '</div>' :
+        '<div class="empty"><strong>ยังไม่มีข้อมูลแนะนำของ' + esc(sel) + '</strong>กำลังรวบรวมข้อมูล ลองเลือกจังหวัดที่มีจุดวงกลมบนแผนที่</div>';
+    } else {
+      head = '<span class="eyebrow">ภาคอีสาน</span><h3>20 จังหวัดภาคตะวันออกเฉียงเหนือ</h3><p class="muted">กดจังหวัดบนแผนที่ หรือเลือกจากรายชื่อด้านล่าง เพื่อดูสถานที่ โปรแกรม และที่พัก</p>';
+      html = '<div class="empty"><strong>เลือกจังหวัดเพื่อเริ่มต้น</strong>จังหวัดที่มีจุดวงกลมบนแผนที่มีข้อมูลแนะนำ</div>';
+    }
+    mhead.innerHTML = head; mlist.innerHTML = html;
+    if (sel) apply();
+    $('jump').textContent = 'ดูรายการ' + (sel ? 'ของ' + sel : 'ทั้งหมด') + ' ↓';
+  }
+
+  function selectProvince(n) { state.prov = n || null; render(); }
+
+  svg.addEventListener('click', function (e) {
+    var pin = e.target.closest ? e.target.closest('.pin') : null;
+    if (pin) {
+      var cardEl = mlist.querySelector('[data-pid="' + pin.getAttribute('data-pid') + '"]');
+      if (cardEl) { cardEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); hotPin(pin.getAttribute('data-pid'), true); setTimeout(function () { hotPin(pin.getAttribute('data-pid'), false); }, 1600); }
+      return;
+    }
+    var t = e.target.closest ? e.target.closest('.prov') : null;
+    if (t) selectProvince(t.getAttribute('data-n'));
+  });
+  svg.addEventListener('mouseover', function (e) {
+    var t = e.target.closest ? e.target.closest('.prov') : null, n = t && t.getAttribute('data-n');
+    setLabel(lhov, n && n !== state.prov ? byName[n] : null);
+  });
+  svg.addEventListener('mouseleave', function () { setLabel(lhov, null); });
+  svg.addEventListener('mouseover', function (e) { var g = e.target.closest ? e.target.closest('.pin') : null; if (g) hotPin(g.getAttribute('data-pid'), true); });
+  svg.addEventListener('mouseout', function (e) { var g = e.target.closest ? e.target.closest('.pin') : null; if (g) hotPin(g.getAttribute('data-pid'), false); });
+  mlist.addEventListener('mouseover', function (e) { var c = e.target.closest ? e.target.closest('[data-pid]') : null; if (c) hotPin(c.getAttribute('data-pid'), true); });
+  mlist.addEventListener('mouseout', function (e) { var c = e.target.closest ? e.target.closest('[data-pid]') : null; if (c) hotPin(c.getAttribute('data-pid'), false); });
+  mchips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) selectProvince(b.getAttribute('data-p')); });
+  psel.addEventListener('change', function () { selectProvince(psel.value); });
+  $('mreset').addEventListener('click', function () { selectProvince(null); });
+
+  var rt = 0;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { zoomTo(viewBox(), true); }, 120); });
+
+  renderLists();
+  render(true);
+})();
+</script>
+
+</body>
+</html>
